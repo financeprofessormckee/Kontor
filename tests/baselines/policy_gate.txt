@@ -1,0 +1,87 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+
+=== Kontor head-of-house gate (6 seeds x 520 weeks, 5 policies) ===
+
+The same Lübeck house over ten years, by how it answers (means over seeds):
+  policy         worth   cogs  standing  loyalty   rivals   bans deserted  letters
+  no layer       72638
+  coin           41216    5.7        23       37      -26    4.2      8.0     66.3
+  house          70765   12.0        60       94       18    0.0      0.0     60.5
+  standing       36077    4.0       100       42        0    0.0      9.2     71.8
+  rivals         57320   11.5        52       48       66    0.0      0.7     69.5
+  balanced       82921   11.2        61       57       29    0.0      0.0     72.2
+  coin       worth per seed [65658, 48100, 27195, 26954, 37496, 41891]
+  house      worth per seed [68407, 71435, 72860, 78083, 71742, 62065]
+  standing   worth per seed [24707, 23637, 31109, 80432, 28831, 27743]
+  rivals     worth per seed [61183, 58567, 71538, 46047, 48036, 58547]
+  balanced   worth per seed [99694, 70811, 84374, 70437, 79079, 93134]
+
+Worth against balanced (target 50% to 80%, means and per seed):
+  coin         50%  [66, 68, 32, 38, 47, 45]
+  house        85%  [69, 101, 86, 111, 91, 67]
+  standing     44%  [25, 33, 37, 114, 36, 30]
+  rivals       69%  [61, 83, 85, 65, 61, 63]
+Profit per cog-year net of upkeep, years 1-3 and 8-10 (late, per seed), and cogs afloat at the end:
+  coin       own    1449   1024  [1725, 500, 735, 1208, 1679, 300]
+  coin       all    2622   2304  [2120, 2053, 2284, 2557, 2651, 2156]  55.2 afloat
+  house      own    3303   2926  [2680, 3245, 3042, 3087, 2995, 2506]
+  house      all    2776   2396  [2167, 2502, 2478, 2468, 2527, 2236]  65.5 afloat
+  standing   own    2960   2306  [1838, 2139, 2109, 2697, 2807, 2245]
+  standing   all    2787   2243  [2104, 2091, 2035, 2485, 2477, 2266]  56.8 afloat
+  rivals     own    2973   2648  [2598, 2847, 2677, 2226, 3254, 2289]
+  rivals     all    2767   2444  [2251, 2368, 2432, 2321, 3021, 2271]  62.0 afloat
+  balanced   own    3096   2973  [2901, 2713, 3063, 2459, 3809, 2892]
+  balanced   all    2785   2373  [2114, 2428, 2395, 2230, 2854, 2217]  63.3 afloat
+Office: seeds on which the house ever sat in the Rat, sits there at the end, was ever Bürgermeister; and the years of the first seat:
+  coin       0, 0, 0 of 6  []
+  house      0, 0, 0 of 6  []
+  standing   5, 5, 0 of 6  [1363, 1363, 1363, 1363, 1363]
+  rivals     0, 0, 0 of 6  []
+  balanced   5, 3, 0 of 6  [1364, 1362, 1368, 1366, 1368]
+The rivals beside the balanced house (means over seeds):
+  House Warendorp      balanced     76499  10.0 cogs   0.0 bans
+  House Pleskow        balanced     78249   9.0 cogs   0.0 bans
+  House Hoyer          coin         57597   5.5 cogs   4.0 bans
+  House Darsow         standing     59213   8.2 cogs   0.0 bans
+  House Castorp        rivals       58408   9.2 cogs   0.0 bans
+  House Veckinchusen   house        61382  10.3 cogs   0.0 bans
+
+PASS  1 always-coin does not beat balanced  ahead on 0 of 6 seeds; mean 41216 vs 82921
+PASS  1 always-house does not beat balanced  ahead on 2 of 6 seeds; mean 70765 vs 82921
+PASS  1 always-standing does not beat balanced  ahead on 1 of 6 seeds; mean 36077 vs 82921
+PASS  1 always-rivals does not beat balanced  ahead on 0 of 6 seeds; mean 57320 vs 82921
+PASS  2 always-coin is put out of the Hanse or deserted  on 6 of 6 seeds
+PASS  3 letters a year in [4, 12]  7.2 a year (balanced)
+PASS  4 options no rule ever takes <= 25%  26 of 170
+        never taken: petition: Pay the {amount} marks and swear the oath anew
+        never taken: petition: Ask {rival} to speak for you, and pay half
+        never taken: creditors: Sell a cog to the yard for 750 marks
+        never taken: creditors: Borrow {debt} marks from {rival}
+        never taken: creditors: Pledge the house's name for {debt} marks
+        never taken: creditors: Put off {debt} marks that you owe your people
+        never taken: visby: Take in the family with your man in Visby
+        never taken: cologne: Carry Lübeck's seal, and set the levy high
+        never taken: fortresses: Decline
+        never taken: peace_talks: Go to {city} yourself, with the seal
+        never taken: burgermeister: Stand for the chain
+        never taken: burgermeister: Say that your own house needs you more
+        never taken: rat_vote: Vote for {rival}
+        never taken: rat_suit: Keep the cask, and find for {rival}
+        never taken: rat_warning: Answer them proudly
+        never taken: captain_cargo: Give him {amount} marks instead
+        never taken: kontor_embassy: Go as the Rat's envoy, at the Rat's charge
+        never taken: kontor_embassy: Write the terms yourself, as Bürgermeister
+        never taken: pfundzoll: Farm the levy: collect it for the Rat, and keep a part
+        never taken: pfundzoll: Set the levy high, as Bürgermeister, and pay double first
+        never taken: joint_cog: Offer a loan at interest
+        never taken: cog_remembered: Make it good in silver
+        never taken: cog_remembered: Have the Rat confirm the sale
+        never taken: in_laws: Refuse to speak for them
+        never taken: in_laws: Settle the matter with silver
+        never taken: friend_tip: Act on the letter alone
+PASS  4 every letter was written at least once  never written: []; creditors only to a house stripped of its coin for the test
+  Phase 7 always-rivals worth: 69.1% of balanced (policy target 50–80%)
+PASS  5 determinism: same seed and rule, same world  
+PASS  5 goods conserved under letters  
+
+=== Policy gate: 10 passed, 0 failed ===

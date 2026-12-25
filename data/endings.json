@@ -1,0 +1,29 @@
+{
+	"peace": {
+		"4": {"title": "The seal at Stralsund", "text": "In the spring of 1370 the envoys sail for Stralsund to set terms before a king. Your house has a word in the instructions they carry under Lübeck's seal. There is no house on the Baltic that men would sooner have on their side of the table."},
+		"3": {"title": "A first house of the Hanse", "text": "In the spring of 1370 the envoys sail for Stralsund. Your house is named among the first of the Hanse, and what it wants of the peace will be heard."},
+		"2": {"title": "A sound house", "text": "In the spring of 1370 the envoys sail for Stralsund. Your house has come through ten hard years with its doors open, as many have not. Others will be remembered for them."},
+		"1": {"title": "The house endured", "text": "In the spring of 1370 the envoys sail for Stralsund, and you watch them go from the quay. The house stands. It has little else to show for ten years."},
+		"0": {"title": "The house endured", "text": "In the spring of 1370 the envoys sail for Stralsund, and no one thinks to tell you the day. The house stands, and that is all that can be said for it."}
+	},
+	"loss": {
+		"expelled": {"title": "Put out for good", "text": "The Hansetag has closed its ports to your house a second time, and no petition will be heard. Your cogs are sold where they lie, and your name is struck from the book of the Kontor. No merchant of the Hanse may trade with you again."},
+		"ruined": {"title": "Wound up", "text": "The ice goes out, and your chests hold less than you owe. The creditors take the cogs, the warehouse and the house on the Trave, in that order. Your captains find other masters by midsummer."}
+	},
+	"laurels": {
+		"coin": {"won": "Few houses on the Baltic are richer.", "lost": "Richer houses than yours lie along the same quay."},
+		"house": {"won": "Your people are content in your service.", "lost": "Your people did not all hold to you, or held to you without gladness."},
+		"standing": {"won": "You have your chair in the Rat.", "lost": "Other men sit in the Rat and decide for you."},
+		"rivals": {"won": "You have an old friend among the great houses, and no enemy.", "lost": "Among the great houses there is one that wishes you ill, or none that has long wished you well."}
+	},
+	"office": {
+		"kaufmann": "",
+		"ratsherr": "You are Ratsherr of Lübeck.",
+		"burgermeister": "You wear the chain of a Bürgermeister of Lübeck."
+	},
+	"deeds": {
+		"ran_embargo": "Some still say that your captains had leave to land where the league had forbidden it.",
+		"hull_1368": "One of your cogs sailed with the fleet that took Copenhagen.",
+		"sealed": "Your hand is on the treaty."
+	}
+}

@@ -1,0 +1,36 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+
+=== Kontor core-loop gate (5 seeds x 520 weeks, fringe on, args []) ===
+  seed 1: 22 events, 3984 voyages, 630 goods lost to pirates
+  seed 2: 19 events, 3879 voyages, 495 goods lost to pirates
+  seed 3: 21 events, 3879 voyages, 225 goods lost to pirates
+  seed 4: 22 events, 3844 voyages, 485 goods lost to pirates
+  seed 5: 23 events, 3978 voyages, 370 goods lost to pirates
+
+Player-house 10-year profit by strategy (vs. the same 6-house rival field):
+  greedy       mean     77270   per seed 80749, 78521, 69651, 74128, 83301
+  diversified  mean     78651   per seed 78286, 78999, 78835, 75937, 81199
+  oracle       mean     99493   per seed 101950, 98266, 98831, 98589, 99831
+  specialist   mean      6947   per seed 7355, 8156, 6456, 9467, 3302
+
+Top routes by steady-state profit (all houses, greedy-player runs):
+  danzig>riga:cloth              3.6%
+  lubeck>hamburg:cloth           3.1%
+  bruges>lubeck:cloth            2.9%
+  lubeck>scania:salt             2.8%
+  hamburg>lubeck:cloth           2.8%
+  hamburg>stralsund:cloth        2.8%
+PASS  1 not solvable: specialist < diversified  specialist 6947 vs diversified 78651
+PASS  1 not solvable: top route share <= 0.40  mean top-route share 0.039
+PASS  2 shock opens a window (excess >= 0.25)  pre 18.79 peak 40.00 excess 1.13
+PASS  2 window half-life in [2, 20] weeks  half-life 7 weeks with rivals
+PASS  2 competition dissipates the rent (per-house shock rent, 6 vs 2 rival houses)  6 rivals: 21; 2 rivals: 59 per house, mean of 6 shock weeks
+PASS  2 faster news closes the window faster (26-week excess price, delay 0 vs 3)  integrated excess 2.37 vs 3.37, mean of 6 shock weeks
+PASS  3 info value: oracle/greedy in [1.10, 3.00]  ratio 1.288
+PASS  3 a well-placed factor pays its wages (best of novgorod, bergen, bruges, reval: ahead on >= 80% of 10 seeds, gain > 2 se)  paired net gain over plain greedy: novgorod -2271 (se 2470, ahead 50%), bergen +1515 (se 1585, ahead 70%), bruges +9908 (se 2538, ahead 80%), reval -489 (se 2086, ahead 60%); best bruges
+PASS  3 factor placement matters: a badly placed one loses  worst mean gain -2271
+PASS  4 no collapse: stocks finite and non-negative  
+PASS  4 importers supplied in sailing season: capped share <= 0.20  sailing season 0.067 (all year incl. winter lay-up 0.178)
+PASS  5 determinism: same seed, same world  
+
+=== Gate: 12 passed, 0 failed ===

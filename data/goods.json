@@ -1,0 +1,10 @@
+[
+  {"id": "grain",  "name": "Grain",  "base": 10.0},
+  {"id": "fish",   "name": "Fish",   "base": 18.0},
+  {"id": "salt",   "name": "Salt",   "base": 8.0},
+  {"id": "cloth",  "name": "Cloth",  "base": 40.0},
+  {"id": "beer",   "name": "Beer",   "base": 12.0},
+  {"id": "furs",   "name": "Furs",   "base": 60.0},
+  {"id": "wax",    "name": "Wax",    "base": 50.0},
+  {"id": "timber", "name": "Timber", "base": 6.0}
+]

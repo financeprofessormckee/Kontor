@@ -1,0 +1,913 @@
+[
+	{
+		"id": "petition", "source": "league",
+		"trigger": {"on": "state"}, "per_ban": true, "cast": ["warm_rival"],
+		"when": {"banned": true, "winter": true},
+		"title": "The Rat will hear you",
+		"text": "The Hansetag has put your house out of the Hanse, and every port but {home} is shut to your cogs. Before the year is served, the Rat will hear a petition. The fine is {amount} marks, or half that if another house answers for you. If your house is put out a second time, no one will hear it.",
+		"options": [
+			{"label": "Pay the {amount} marks and swear the oath anew", "result": "You pay the fine and swear. The ports open to your cogs at once.",
+				"stakes": {"standing": 2, "coin": -2}, "effects": [["coin", -0.15], ["pardon"]]},
+			{"label": "Serve the year outside the Hanse", "result": "You bow your head and serve out the ban. Your silver stays, but your name sits lower.",
+				"stakes": {"coin": 1, "standing": -2}, "effects": [["standing", -6]]},
+			{"label": "Ask {rival} to speak for you, and pay half", "result": "{rival} answers for you in the Rat, and the ports open again. It was a great favour, and they will not soon do you another.",
+				"stakes": {"standing": 2, "coin": -1, "rivals": -2}, "needs": {"min_friends": 1},
+				"effects": [["coin", -0.075], ["pardon"], ["relation", "rival", -20]]}
+		],
+		"amount": 0.15
+	},
+	{
+		"id": "creditors", "source": "house",
+		"trigger": {"on": "state"}, "cooldown": 26, "cast": ["warm_rival", "creditors"],
+		"when": {"hard_pressed": true},
+		"title": "Your creditors are at the door",
+		"text": "Your clerk has been through the chests twice. Once the winter's wages are paid there will not be coin enough to keep your cogs, and the men who hold your paper have heard as much. They want {debt} marks before the ice goes out. A house that opens the spring in debt is wound up.",
+		"options": [
+			{"label": "Sell a cog to the yard for 750 marks", "result": "The yard takes her at half what she cost. Her master takes his chest ashore, and the others count who may be next.",
+				"stakes": {"coin": 1, "house": -1}, "needs": {"min_cogs": 2}, "effects": [["sell_cog"], ["loyalty", "all", -3]]},
+			{"label": "Borrow {debt} marks from {rival}", "result": "{rival} counts out the silver and asks for no pledge. It is to be repaid before the next lay-up, with a tenth on top.",
+				"stakes": {"coin": 1, "rivals": -1}, "needs": {"min_friends": 1}, "effects": [["borrow", 0.1], ["relation", "rival", -8]]},
+			{"label": "Pledge the house's name for {debt} marks", "result": "The bond is read aloud in the Rathaus. The whole bench, and every house on the quay, now knows how your books lie.",
+				"stakes": {"coin": 1, "standing": -2, "rivals": -1}, "effects": [["relief"], ["standing", -15], ["relation", "all", -4]]},
+			{"label": "Put off {debt} marks that you owe your people", "result": "The creditors are paid. Your people say less when you pass their door, and the more they are owed, the less they say.",
+				"stakes": {"coin": 1, "house": -2}, "effects": [["defer_wages"]]}
+		]
+	},
+	{
+		"id": "bruges_reopens", "source": "crowns",
+		"trigger": {"on": "event", "kind": "bruges_reopens"},
+		"once": true,
+		"cast": ["rival"],
+		"title": "The Kontor returns to Bruges",
+		"text": "The count’s officers confirm that Flanders has come to terms, and the German merchants are unloading their chests in Bruges again. The first houses back will have the best rooms and the first news of cloth. A clerk of your own would cost {amount} marks to settle there. {rival} is sending a man, and would let him write to you too if you paid a part of his keep.",
+		"options": [
+			{"label": "Settle a clerk of your own in Bruges", "result": "He takes two rooms by the crane and writes on the first evening. It is the first new post your people have seen in years.",
+				"stakes": {"house": 1, "coin": -1}, "effects": [["coin", -0.04], ["post", false], ["loyalty", "all", 4]]},
+			{"label": "Pay a part of the keep of {rival}'s man", "result": "For a year his letters come to you as well, and {rival} has found you easy to deal with.",
+				"stakes": {"rivals": 1, "coin": -1}, "effects": [["coin", -0.02], ["intel", 52], ["relation", "rival", 12]]},
+			{"label": "Keep the silver towards a keel", "result": "The Kontor opens its doors without you. The aldermen had looked for your father's name on the list.",
+				"stakes": {"coin": 1, "standing": -1}, "effects": [["standing", -4]]}
+		],
+		"amount": 0.04
+	},
+	{
+		"id": "visby", "source": "crowns", "once": true,
+		"trigger": {"on": "event", "kind": "visby_sacked"}, "cast": ["city_person"],
+		"title": "Visby is sacked",
+		"text": "King Valdemar has landed on Gotland, cut down the farmers before the walls of Visby, and made the town fill three vats with its silver. Its merchants are coming ashore in {home} with what they could carry. One of them has saved his trading book. Other men on the quay are selling Gotland goods very cheap, and do not say how they came by them.",
+		"options": [
+			{"label": "Take in the man with the book, and his family", "result": "He eats at your table and writes to his cousins. When the gates of Visby open he will go back and keep your post there, and until then his cousins write to him.",
+				"needs": {"post_at_letter": false}, "stakes": {"house": 1, "coin": -1}, "effects": [["coin", -0.04], ["post", false], ["intel", 26]]},
+			{"label": "Take in the family with your man in Visby", "result": "The family has a roof. Your factor writes that he will remember it.",
+				"needs": {"post_at_letter": true}, "stakes": {"house": 2, "coin": -1}, "effects": [["coin", -0.04], ["loyalty", "person", 16]]},
+			{"label": "Buy the cheap goods, and ask nothing", "result": "You sell them on at a handsome gain. A widow from Visby knows one of the chests by its lock, and says so in the fish market.",
+				"stakes": {"coin": 2, "standing": -2}, "effects": [["coin", 0.06], ["standing", -9]]},
+			{"label": "Give to the Rat's relief", "result": "Your silver buys bread and blankets, and the Rat has your name read out with the givers.",
+				"stakes": {"standing": 1, "coin": -1}, "effects": [["coin", -0.03], ["standing", 5]]}
+		],
+		"amount": 0.04
+	},
+	{
+		"id": "fleet_1362", "source": "league", "once": true,
+		"trigger": {"on": "event", "kind": "fleet_called"}, "when": {"max_year": 4},
+		"title": "Wittenborg's fleet",
+		"text": "The cities are arming against Denmark, and Bürgermeister Johann Wittenborg will command. He comes to the counting-houses himself, and asks each for a cog with her crew until midsummer. He would take {amount} marks instead, though he says that silver does not float.",
+		"options": [
+			{"label": "Lend him a cog until midsummer", "result": "The next of your cogs to lie empty will have timber castles built on her and bowmen put aboard. Wittenborg takes your hand before the whole quay.",
+				"stakes": {"standing": 3, "coin": -3}, "effects": [["levy", 10, 0.2], ["standing", 14]]},
+			{"label": "Send silver", "result": "He counts it, thanks you, and goes next door.",
+				"stakes": {"standing": 1, "coin": -1}, "effects": [["coin", -0.04], ["standing", 5]]},
+			{"label": "Plead poverty", "result": "He looks round your counting-house for some time before he goes.",
+				"stakes": {"coin": 1, "standing": -2}, "effects": [["standing", -8]]}
+		],
+		"amount": 0.04
+	},
+	{
+		"id": "helsingborg", "source": "house", "once": true,
+		"trigger": {"on": "event", "kind": "helsingborg"},
+		"title": "The fleet is lost",
+		"text": "While Wittenborg lay before Helsingborg with his men ashore, the king fell on the ships they had left, and took twelve of the great cogs. {home} is full of people asking for their sons. In the Rat they ask about Wittenborg. The Danes will sell the crews back one by one, and {amount} marks would bring home the brothers and cousins of your own people.",
+		"options": [
+			{"label": "Speak for Wittenborg", "result": "You say that he was beaten and did not betray them. The seamen in the gallery beat on the rail. The benches do not.",
+				"stakes": {"house": 1, "standing": -1}, "effects": [["loyalty", "all", 6], ["standing", -5]]},
+			{"label": "Join the outcry against him", "result": "The Rat has the voice it wanted. Wittenborg has friends in the other houses, and they mark who spoke.",
+				"stakes": {"standing": 1, "rivals": -1}, "effects": [["standing", 6], ["relation", "all", -5]]},
+			{"label": "Buy the crews back, and say nothing of it", "result": "They come home thin, in twos and threes, and each of them is brought to your door to be shown to you.",
+				"stakes": {"house": 2, "coin": -2}, "effects": [["coin", -0.05], ["loyalty", "all", 10]]}
+		],
+		"amount": 0.05
+	},
+	{
+		"id": "vacant_seat", "source": "league", "once": true,
+		"trigger": {"on": "event", "kind": "wittenborg_executed"}, "cast": ["rival"], "when": {"office": ["kaufmann"], "min_standing": 50, "banned": false},
+		"title": "Wittenborg's chair",
+		"text": "They have beheaded Johann Wittenborg in the market, and would not bury him among the Bürgermeister. A younger man moves up to his place, and that leaves a chair in the Rat. Nobody is in haste to be seen wanting it. To stand would cost {amount} marks in dinners, and {rival} has a man who would like to be asked.",
+		"options": [
+			{"label": "Stand for the empty chair", "result": "You give your dinners, at which no one mentions the market, and the Rat shuts its doors to vote.",
+				"stakes": {"standing": 3, "coin": -2},
+				"effects": [["coin", -0.06], ["chance", {"p": 0.25, "standing": 0.006, "relations": 0.004},
+					[["office", "ratsherr"], ["standing", 6]], [["standing", -2]],
+					"They choose you. The chair has been scrubbed, and you sit down in it.", "They choose another man. Your wife says that she is not sorry."]]},
+			{"label": "Back {rival}'s man", "result": "He has the chair, and {rival} knows who spoke for him. The Rat had hoped for a man with a house of his own.",
+				"stakes": {"rivals": 2, "standing": -1}, "effects": [["relation", "rival", 18], ["standing", -4]]},
+			{"label": "Stay at the counting-house", "result": "Your people had feared that you would stand. The Rat had thought you bolder.",
+				"stakes": {"house": 1, "standing": -1}, "effects": [["loyalty", "all", 5], ["standing", -4]]}
+		],
+		"amount": 0.06
+	},
+	{
+		"id": "bailiffs", "source": "crowns", "once": true,
+		"trigger": {"on": "event", "kind": "bailiffs"},
+		"title": "The king's bailiffs at the fair",
+		"text": "The herring are running, and King Valdemar's bailiffs have doubled the dues on every barrel landed at the {city} fair. Your share of it comes to {amount} marks. One of the bailiffs has let it be known along the landing places that he counts badly after supper.",
+		"options": [
+			{"label": "Pay the double dues and trade", "result": "Your barrels are stamped and your papers are in order. The Rat is glad that someone has kept the peace.",
+				"stakes": {"standing": 1, "coin": -1}, "effects": [["coin", -0.03], ["standing", 4]]},
+			{"label": "Give the bailiff his supper", "result": "He counts one barrel in three, and will go on doing so until next year's fair.",
+				"stakes": {"coin": 1, "standing": -2},
+				"effects": [["coin", 0.03], ["toll_free", 52], ["chance", {"p": 0.3}, [["standing", -14]], [["standing", -3]],
+					"A cooper talks. In the Rat they ask how your house came to ship so little herring and sell so much.", "The other houses wonder at your luck, and have no proof that it was anything else."]]},
+			{"label": "Carry the complaint to the Hansetag yourself", "result": "You go from city to city at your own charge and speak for all the houses at the fair. The bailiffs have your name now, and look into every barrel.",
+				"stakes": {"standing": 2, "coin": -2}, "effects": [["coin", -0.05], ["toll_extra", 52], ["standing", 10]]}
+		],
+		"amount": 0.03
+	},
+	{
+		"id": "vordingborg", "source": "crowns", "once": true,
+		"trigger": {"on": "event", "kind": "vordingborg"}, "cast": ["rival"],
+		"title": "The king's private charter",
+		"text": "The cities have sealed a peace with Valdemar at Vordingborg, and it is a thin one. Now his chancellor writes to single houses. Yours may land free of toll at {city} for two years, and have back {amount} marks of the dues the bailiffs took, if it will leave the league's quarrels to the league. {rival} has had the same letter.",
+		"options": [
+			{"label": "Take the charter", "result": "The seal is as broad as your hand. It is hard to keep a thing like that secret, and you do not manage it.",
+				"stakes": {"coin": 2, "standing": -2}, "effects": [["coin", 0.05], ["toll_free", 104], ["standing", -10]]},
+			{"label": "Refuse, and read the letter aloud in the Rat", "result": "The Rat hears it in silence and then thanks you, man by man. At {city} the king's officers find fault with everything you land.",
+				"stakes": {"standing": 2, "coin": -1}, "effects": [["coin", -0.03], ["toll_extra", 52], ["standing", 9]]},
+			{"label": "Answer together with {rival}", "result": "You ask for one year in place of two and no silver, and both houses sign. If it comes out, it comes out for both.",
+				"stakes": {"rivals": 2, "standing": -1}, "effects": [["toll_free", 52], ["relation", "rival", 15], ["standing", -5]]}
+		],
+		"amount": 0.05
+	},
+	{
+		"id": "sound_seizure", "source": "crowns", "once": true,
+		"trigger": {"on": "event", "kind": "sound_seizures"}, "cast": ["warm_rival"],
+		"title": "Your cog is held at Helsingør",
+		"text": "The king's men have stopped one of your cogs in the Sound and taken her sails ashore. They speak of a fine of {amount} marks, and cannot say what it is for. The league has protested. Her crew are living on ship's bread.",
+		"options": [
+			{"label": "Pay the fine", "result": "The sails are brought back, not all of them yours. The crew tell everyone how quickly you paid.",
+				"stakes": {"house": 1, "coin": -1}, "effects": [["coin", -0.04], ["loyalty", "all", 6]]},
+			{"label": "Leave it to the league", "result": "You will not buy back what is your own, and the Rat writes that into its protest. It may be ten weeks before they let a cog of yours go.",
+				"stakes": {"standing": 2, "coin": -1, "house": -1}, "effects": [["levy", 10, 0.0], ["standing", 8], ["loyalty", "all", -5]]},
+			{"label": "Ask {rival} for a word at court", "result": "{rival} knows a man who hunts with the king. The cog is free within the week, and you have used up a favour.",
+				"stakes": {"coin": 1, "rivals": -1}, "needs": {"min_friends": 1}, "effects": [["relation", "rival", -14]]}
+		],
+		"amount": 0.04
+	},
+	{
+		"id": "cologne", "source": "league", "once": true,
+		"trigger": {"on": "event", "kind": "cologne"},
+		"title": "The oath at Cologne",
+		"text": "It is sworn. The cities will make war on Denmark in the spring, and any city that stands aside is to be shut out from the rest for ten years. Every cargo pays towards the fleet from now on. Your house is assessed {amount} marks to begin with, on its own word as to what it has carried.",
+		"options": [
+			{"label": "Pay as assessed", "result": "You pay in good Lübeck coin, and the clerk of the levy stands up to thank you.",
+				"stakes": {"standing": 1, "coin": -1}, "effects": [["coin", -0.04], ["standing", 5]]},
+			{"label": "Declare a small part of what you carried", "result": "Your clerk writes out a second book, in a hand not quite his own.",
+				"stakes": {"coin": 1, "standing": -2},
+				"effects": [["coin", -0.01], ["chance", {"p": 0.35}, [["coin", -0.05], ["standing", -13]], [["standing", -2]],
+					"The levy's clerks lay your book beside the harbour-master's. You pay the rest and a fine, in the year the cities swore to stand together.", "The levy has ten thousand cargoes to count, and does not count yours twice."]]},
+			{"label": "Speak in the Rat for a lighter levy on the houses", "result": "You argue that a ruined house pays nothing at all. The levy is cut by a little. The merchants buy you wine, and the benches say that you have the wrong war in mind.",
+				"stakes": {"rivals": 2, "standing": -1}, "needs": {"office": ["ratsherr", "burgermeister"]}, "effects": [["coin", -0.02], ["relation", "all", 8], ["standing", -6]]},
+			{"label": "Carry Lübeck's seal, and set the levy high", "result": "You ask for half as much again and put your own silver down first. The fleet will be larger than Valdemar has been told, and the war the shorter for it, by a season perhaps. The other houses pay, and they know whom to thank.",
+				"stakes": {"standing": 3, "rivals": -2, "coin": -2}, "needs": {"office": ["burgermeister"]},
+				"effects": [["coin", -0.07], ["end_event", "war_closure", "scania", 14], ["end_event", "war_closure", "bergen", 14], ["standing", 14], ["relation", "all", -9]]}
+		],
+		"amount": 0.04
+	},
+	{
+		"id": "fleet_1368", "source": "league", "once": true,
+		"trigger": {"on": "event", "kind": "fleet_called"}, "when": {"min_year": 8},
+		"title": "Brun Warendorp's fleet",
+		"text": "The fleet of the Confederation gathers off Rügen, and Bürgermeister Brun Warendorp will lead it. No one has forgotten the last one. He wants cogs with their crews until the autumn, and from a house that will not give one he wants {amount} marks.",
+		"options": [
+			{"label": "Lend a cog until the autumn", "result": "Your next empty cog goes to him. Her crew draw lots for who must go, and you are told that some drew twice.",
+				"stakes": {"standing": 2, "coin": -1, "house": -1}, "effects": [["levy", 26, 0.1], ["standing", 8], ["loyalty", "all", -6], ["flag", "hull_1368"]]},
+			{"label": "Lend two cogs", "result": "Warendorp comes to your house to thank you, and your captains stand in the hall and listen with their caps in their hands. None of them asks which two.",
+				"stakes": {"standing": 3, "coin": -2, "house": -2}, "needs": {"min_cogs": 4},
+				"effects": [["levy", 26, 0.1], ["levy", 26, 0.1], ["standing", 15], ["loyalty", "all", -10], ["flag", "hull_1368"]]},
+			{"label": "Send silver", "result": "It buys crossbow bolts and beer. Your name is on the second page.",
+				"stakes": {"standing": 1, "coin": -1}, "effects": [["coin", -0.03], ["standing", 5]]},
+			{"label": "Find reasons to send nothing", "result": "They are good reasons. Warendorp hears them out to the end, and has his clerk write them down.",
+				"stakes": {"coin": 1, "standing": -2}, "effects": [["standing", -10]]}
+		],
+		"amount": 0.03
+	},
+	{
+		"id": "copenhagen", "source": "house", "once": true,
+		"trigger": {"on": "event", "kind": "copenhagen"}, "when": {"flag": "hull_1368"},
+		"title": "The spoil of Copenhagen",
+		"text": "Copenhagen has fallen. The castle is being taken down stone by stone, and the spoil is shared out among those who sent ships. Yours comes to {amount} marks, in church plate, bed linen and a quantity of butter.",
+		"options": [
+			{"label": "Take your share", "result": "You have the plate melted before anyone can look at it closely. The priest at the Marienkirche preaches on Achan, and looks at your pew.",
+				"stakes": {"coin": 2, "standing": -1}, "effects": [["coin", 0.04], ["standing", -5]]},
+			{"label": "Give it to the Marienkirche", "result": "Your name is cut into the new choir stall. The men who sailed for it would have liked the butter, at least.",
+				"stakes": {"standing": 2, "house": -1}, "effects": [["standing", 9], ["loyalty", "all", -5]]},
+			{"label": "Share it among your crews", "result": "They are drunk for two days and devoted for a good deal longer. The Rat has to pay for a door.",
+				"stakes": {"house": 2, "standing": -1}, "effects": [["loyalty", "all", 11], ["standing", -5]]}
+		],
+		"amount": 0.04
+	},
+	{
+		"id": "fortresses", "source": "league", "once": true,
+		"trigger": {"on": "event", "kind": "fortresses"},
+		"title": "The castles of {city}",
+		"text": "The last of the king's castles over the herring grounds has opened its gates, and the league means to hold them all. Garrisons cost money. Houses that advance {amount} marks now are promised it back before the spring, and three parts in four again on top, out of the dues of the autumn fair.",
+		"options": [
+			{"label": "Advance the silver", "result": "The bond has nine seals on it. To find the money you put off this year's gifts to the household, and your people are told that it is for the league.",
+				"stakes": {"coin": 2, "house": -2}, "effects": [["coin", -0.08], ["due", 0.14, 20], ["loyalty", "all", -8]]},
+			{"label": "Give a smaller sum outright, and ask to be remembered", "result": "You take no bond for it. The Rat is not used to that, and has it written in the book.",
+				"stakes": {"standing": 2, "coin": -1}, "effects": [["coin", -0.03], ["standing", 7]]},
+			{"label": "Decline", "result": "You have paid for this war once already, you say. So has everyone, says the Rat.",
+				"stakes": {"coin": 1, "standing": -1}, "effects": [["standing", -5]]}
+		],
+		"amount": 0.08
+	},
+	{
+		"id": "peace_talks", "source": "league", "once": true,
+		"trigger": {"on": "event", "kind": "peace_talks"},
+		"title": "What shall Lübeck ask?",
+		"text": "Valdemar has gone abroad, and his council asks the cities for terms. They will meet at {city} to settle them. The Rat sends to every house of weight to hear what Lübeck should ask for, and for once it seems to want an answer.",
+		"options": [
+			{"label": "Press for the revenues of Scania, with a part for the houses that lent", "result": "It goes into the instructions, and something is paid out on the strength of it. The houses that did not lend say that you have made a war into a shop.",
+				"stakes": {"coin": 1, "rivals": -1}, "effects": [["coin", 0.03], ["relation", "all", -6]]},
+			{"label": "Press for free passage for every merchant of the Hanse", "result": "You spend freely on clerks and couriers to have it put first, and it is put first. Houses you have never dealt with write to say so.",
+				"stakes": {"rivals": 2, "coin": -1}, "effects": [["coin", -0.03], ["relation", "all", 8]]},
+			{"label": "Go to {city} yourself, with the seal", "result": "You will be at the table until the treaty is written. Your clerks have asked who is to open the letters.",
+				"stakes": {"standing": 2, "house": -2}, "needs": {"office": ["burgermeister"]}, "effects": [["flag", "sealed"], ["standing", 10], ["loyalty", "all", -9]]}
+		]
+	},
+	{
+		"id": "rat_seat", "source": "league", "cooldown": 104,
+		"trigger": {"on": "state"}, "cast": ["rival"],
+		"when": {"office": ["kaufmann"], "min_year": 2, "min_standing": 55, "min_friends": 1, "banned": false},
+		"title": "A chair stands empty in the Rat",
+		"text": "One of the Ratsherren of {home} has died, and the Rat will choose a man to fill his chair. Your name has been spoken, and so has that of a cousin of {rival}. To stand means {amount} marks in dinners and gifts. A Ratsherr's voice is heard everywhere, except in his own counting-house.",
+		"options": [
+			{"label": "Stand for the seat", "result": "You dine half the town, and the Rat shuts its doors to vote.",
+				"stakes": {"standing": 3, "coin": -2},
+				"effects": [["coin", -0.06], ["chance", {"p": 0.25, "standing": 0.006, "relations": 0.004},
+					[["office", "ratsherr"], ["standing", 6]], [["standing", -2]],
+					"They choose you. You swear the oath and take your chair among the Ratsherren.", "They choose another man. Your silver is spent, and you go home to your books."]]},
+			{"label": "Speak for the cousin of {rival}", "result": "He has the chair, and {rival} knows who put him in it. Men say you might have had it yourself, and wonder what you were paid.",
+				"stakes": {"rivals": 2, "standing": -2}, "effects": [["relation", "rival", 18], ["standing", -6]]},
+			{"label": "Let the matter pass and keep to your own house", "result": "Your people are glad to keep their master. The Rat does not like to be refused.",
+				"stakes": {"house": 1, "standing": -1}, "effects": [["loyalty", "all", 5], ["standing", -4]]}
+		],
+		"amount": 0.06
+	},
+	{
+		"id": "burgermeister", "source": "league", "cooldown": 104,
+		"trigger": {"on": "state"}, "cast": ["warm_rival"],
+		"when": {"office": ["ratsherr"], "min_year": 5, "min_standing": 70, "min_friends": 1, "banned": false},
+		"title": "One of the four Bürgermeister is dead",
+		"text": "{home} buries one of its four Bürgermeister, and the Rat must choose another from its own benches. The chain would cost you {amount} marks in alms and dinners, most of your days, and the goodwill of every house that wanted it. {rival} has a kinsman on the benches too.",
+		"options": [
+			{"label": "Stand for the chain", "result": "You give the alms and dine the benches, and the Rat shuts its doors to vote.",
+				"stakes": {"standing": 3, "coin": -2, "rivals": -1},
+				"effects": [["coin", -0.09], ["chance", {"p": 0.15, "standing": 0.006, "relations": 0.004},
+					[["office", "burgermeister"], ["standing", 8]], [["standing", -3]],
+					"The chain is laid on your shoulders. In the street they take off their hats, and in the other counting-houses they count your cogs.", "The chain goes to another man, who thanks you for the contest."],
+					["relation", "all", -5]]},
+			{"label": "Give your voice to the kinsman of {rival}", "result": "He wears the chain, and {rival} will not forget that you could have fought him for it.",
+				"stakes": {"rivals": 3, "standing": -1}, "effects": [["relation", "rival", 28], ["standing", -4]]},
+			{"label": "Say that your own house needs you more", "result": "It is told in your kitchen before it is told in the Rat, and every man in your service walks a little straighter. The benches think you have grown small.",
+				"stakes": {"house": 2, "standing": -1}, "effects": [["loyalty", "all", 10], ["standing", -5]]}
+		],
+		"amount": 0.09
+	},
+	{
+		"id": "office_burden", "source": "house",
+		"trigger": {"on": "yearly", "week": 28, "p": 1, "from_year": 2},
+		"when": {"office": ["ratsherr", "burgermeister"]},
+		"title": "The Rat sits all season",
+		"text": "There are charters to seal and a ditch to dig, and the Rat will sit three days in every week until the lay-up. Your clerks have stopped asking when you will be in. A house with a good name in the Rat can send a proxy for {amount} marks.",
+		"options": [
+			{"label": "Give up the chair and stay at the counting-house", "result": "Your clerks are glad of it. The Rat gives your chair to another.",
+				"stakes": {"house": 1, "standing": -2}, "effects": [["loyalty", "all", 5], ["standing", -12], ["office", "kaufmann"]]},
+			{"label": "Attend every sitting", "result": "Your chair is never empty, and the Rat remarks on it. So do your clerks, of the other one.",
+				"stakes": {"standing": 2, "house": -3}, "effects": [["standing", 5], ["loyalty", "all", -8]]},
+			{"label": "Pay a proxy", "result": "He votes as you ask. You spend the season working beside your clerks, who are glad to have you back.",
+				"needs": {"min_standing": 62}, "stakes": {"standing": 1, "coin": -2, "house": 1}, "effects": [["coin", -0.06], ["standing", 3], ["loyalty", "all", 4]]}
+		],
+		"amount": 0.06
+	},
+	{
+		"id": "rat_vote", "source": "rivals",
+		"trigger": {"on": "yearly", "week": 18, "p": 0.25, "from_year": 2},
+		"cast": ["rival"],
+		"when": {"office": ["ratsherr", "burgermeister"]},
+		"title": "A measure for one house",
+		"text": "A measure comes before the Rat that would give {rival} the best of the new quays for ten years. The bench is against it, and the votes are close enough that yours will settle it. A stranger has called to say that it might also be worth {amount} marks.",
+		"options": [
+			{"label": "Vote for {rival}", "result": "The measure passes by one voice, and {rival} knows whose it was. So does the bench.",
+				"stakes": {"rivals": 1, "standing": -1}, "effects": [["relation", "rival", 12], ["standing", -4]]},
+			{"label": "Vote with the bench", "result": "The quays stay common. The bench nods to you, and {rival} leaves without a word.",
+				"stakes": {"standing": 1, "rivals": -1}, "effects": [["standing", 5], ["relation", "rival", -12]]},
+			{"label": "Sell your vote to the stranger", "result": "The purse comes after dark, and you vote as it asks.",
+				"stakes": {"coin": 2, "standing": -2}, "effects": [["coin", 0.05], ["chance", {"p": 0.35}, [["standing", -14]], [["standing", -2]], "The stranger talks in his cups, and the whole Rat hears what your voice costs.", "No one can prove anything, though some of them look at you a moment too long."]]}
+		],
+		"amount": 0.05
+	},
+	{
+		"id": "rat_suit", "source": "league",
+		"trigger": {"on": "yearly", "week": 31, "p": 0.25, "from_year": 2},
+		"cast": ["warm_rival"],
+		"when": {"office": ["ratsherr", "burgermeister"]},
+		"title": "Two houses before your bench",
+		"text": "{rival} and a widow from Wismar both claim the same cargo of wax, and the suit falls to you. The widow has the better papers. The chandlers who bought the wax from {rival} have sent you a cask of Rhenish, with {amount} marks packed in the straw.",
+		"options": [
+			{"label": "Find for {rival}, and send back the cask", "result": "{rival} has the wax. The widow tells her story in every harbour from Wismar to Reval.",
+				"stakes": {"rivals": 1, "standing": -1}, "effects": [["relation", "rival", 12], ["standing", -5]]},
+			{"label": "Find for the widow, as the law does", "result": "The law is read out and the widow has her wax. {rival} had thought better of you.",
+				"stakes": {"standing": 1, "rivals": -1}, "effects": [["standing", 6], ["relation", "rival", -12]]},
+			{"label": "Keep the cask, and find for {rival}", "result": "It is good wine, and the straw is better. You find for {rival}.",
+				"stakes": {"coin": 1, "standing": -2}, "effects": [["coin", 0.03], ["chance", {"p": 0.3}, [["standing", -14]], [["standing", -3]], "The widow's advocate has seen casks packed that way before, and says so to the full Rat.", "The widow goes home, and nobody asks about the wine."]]}
+		],
+		"amount": 0.03
+	},
+	{
+		"id": "embargo", "source": "league",
+		"trigger": {"on": "event", "kind": "war_closure"},
+		"when": {"min_year": 1},
+		"cooldown": 176,
+		"title": "The Hansetag closes {city}",
+		"text": "War has closed {city}, and the Hansetag forbids every member house to trade there until peace is made. Inside the walls prices will run wild. A cog that slips in by night can name its own.",
+		"options": [
+			{"label": "Keep the embargo", "result": "Your cogs stay away, and the Rat marks it.",
+				"stakes": {"standing": 2, "coin": -2}, "effects": [["standing", 6]]},
+			{"label": "Run it", "result": "Your captains have leave to land in {city}, until the day one of them is seen there.",
+				"stakes": {"coin": 3, "standing": -3}, "effects": [["exempt", 0.3]]},
+			{"label": "Buy a safe-conduct from the other side for {amount} marks", "result": "The seal on it lets your cogs through the lines, for as long as the Rat does not hear of it.",
+				"stakes": {"coin": 2, "standing": -1}, "effects": [["coin", -0.06], ["exempt", 0.08]]}
+		],
+		"amount": 0.06
+	},
+	{
+		"id": "pirate_toll", "source": "crowns",
+		"trigger": {"on": "event", "kind": "pirates"},
+		"cast": ["rival"],
+		"cooldown": 176,
+		"title": "Pirates off {city}",
+		"text": "Pirates lie off {city}. Their captain lets it be known that a house which pays him {amount} marks will find its cogs unmolested.",
+		"options": [
+			{"label": "Pay him", "result": "Your cogs will pass. The other houses hear who feeds the wolves.",
+				"stakes": {"coin": 1, "standing": -2}, "effects": [["coin", -0.03], ["safe"], ["standing", -6]]},
+			{"label": "Pay no one and sail on", "result": "The Rat approves. Your crews do not.",
+				"stakes": {"standing": 1, "house": -1}, "effects": [["standing", 2], ["loyalty", "all", -4]]},
+			{"label": "Arm a convoy with {rival}", "result": "Your cogs and theirs sail together under arms, and the cost is shared.",
+				"stakes": {"rivals": 2, "coin": -2}, "effects": [["coin", -0.05], ["safe"], ["relation", "rival", 12]]}
+		],
+		"amount": 0.03
+	},
+	{
+		"id": "grain_plea", "source": "crowns",
+		"trigger": {"on": "event", "kind": "harvest_failure"},
+		"cooldown": 176,
+		"title": "Dearth",
+		"text": "The harvest has failed around {city}, and bread will be dear in every town by autumn. The Rat of {home} asks each house for {amount} marks of grain at the old price, for the poor-table.",
+		"options": [
+			{"label": "Give your share", "result": "Your grain goes to the poor-table.",
+				"stakes": {"standing": 2, "coin": -2}, "effects": [["coin", -0.04], ["standing", 7]]},
+			{"label": "Decline", "result": "You keep your grain for the market. It is noticed.",
+				"stakes": {"coin": 1, "standing": -1}, "effects": [["standing", -5]]},
+			{"label": "Give double, and have it cried in the market", "result": "The town blesses your name. The other houses, shamed, do not.",
+				"stakes": {"standing": 3, "coin": -3, "rivals": -1}, "effects": [["coin", -0.08], ["standing", 12], ["relation", "all", -5]]}
+		],
+		"amount": 0.04
+	},
+	{
+		"id": "crew_ransom", "source": "house",
+		"trigger": {"on": "loss", "whose": "own"},
+		"cooldown": 176,
+		"title": "Your crew is held for ransom",
+		"text": "Pirates took your cargo off {city} and hold the crew. They ask {amount} marks for the men.",
+		"options": [
+			{"label": "Pay the ransom", "result": "The men come home, and every hand in your service hears of it.",
+				"stakes": {"house": 2, "coin": -2}, "effects": [["coin", -0.04], ["loyalty", "all", 8], ["standing", 2]]},
+			{"label": "Leave them to their fate", "result": "You keep your silver. Your people learn what their master thinks them worth.",
+				"stakes": {"coin": 1, "house": -3}, "effects": [["loyalty", "all", -12]]},
+			{"label": "Ask the Rat to ransom them from the common chest", "result": "You put the matter to the Rat.",
+				"stakes": {"house": 1, "standing": -1}, "effects": [["chance", {"standing": 0.01}, [["loyalty", "all", 5], ["standing", -4]], [["loyalty", "all", -8], ["standing", -2]], "The Rat pays, and counts it a favour done you.", "The Rat refuses. The men stay where they are."]]}
+		],
+		"amount": 0.04
+	},
+	{
+		"id": "rival_loan", "source": "rivals",
+		"trigger": {"on": "loss", "whose": "rival"},
+		"cooldown": 176,
+		"cast": ["rival_two_ships"],
+		"when": {"min_year": 1},
+		"title": "{rival} asks a loan",
+		"text": "{rival} has lost a cargo to pirates, and the rest of their silver lies in goods and cogs until the season ends. They ask a loan of {amount} marks for a year, at interest.",
+		"options": [
+			{"label": "Lend it", "result": "The silver is counted out. A loan can be lost.",
+				"stakes": {"rivals": 2, "coin": -1}, "effects": [["loan", 0.08, 52, 0.12, 0.15], ["relation", "rival", 20]]},
+			{"label": "Refuse", "result": "Your own cogs and crews come first. Your people are glad of it, and {rival} is not.",
+				"stakes": {"house": 1, "rivals": -1}, "effects": [["loyalty", "all", 5], ["relation", "rival", -10]]},
+			{"label": "Offer them 1500 marks for a cog instead, as your one new cog this year", "result": "They need silver before the fair more than they need a hull, and they know that you know it. The cog is yours when it next lies in port, and the yard will lay you no keel this winter.",
+				"stakes": {"coin": 1, "rivals": -3, "standing": -1}, "effects": [["coin_abs", -1500], ["take_ship", 1500], ["relation", "rival", -30], ["standing", -4]]}
+		],
+		"amount": 0.08
+	},
+	{
+		"id": "rat_warning", "source": "league",
+		"trigger": {"on": "standing_below", "level": 30},
+		"cooldown": 176,
+		"cast": ["cold_rival"],
+		"when": {"min_year": 1},
+		"title": "Two councillors at your door",
+		"text": "The Rat sends two councillors to your door. Your house, they say, takes the league's protection and pays nothing for it. Mend your ways, or be put out of the Hanse.",
+		"options": [
+			{"label": "Pay a fine of {amount} marks and swear the oath anew", "result": "You swear, and pay.",
+				"stakes": {"standing": 3, "coin": -2}, "effects": [["coin", -0.08], ["standing", 15]]},
+			{"label": "Answer them proudly", "result": "Your people like a master who bends to no one. The councillors do not.",
+				"stakes": {"house": 1, "standing": -2}, "effects": [["standing", -5], ["loyalty", "all", 6]]},
+			{"label": "Lay the blame on {rival}", "result": "You name another house as the true offender.",
+				"stakes": {"standing": 2, "rivals": -3}, "effects": [["chance", {"p": 0.4}, [["standing", 10], ["relation", "rival", -30]], [["standing", -10], ["relation", "all", -10]], "The councillors believe you, and {rival} will not forget it.", "No one believes you, and every house hears of it."]]}
+		],
+		"amount": 0.08
+	},
+	{
+		"id": "sendeve", "source": "rivals",
+		"trigger": {"on": "yearly", "week": 1, "p": 0.45, "from_year": 1},
+		"cast": ["rival", "sendeve"],
+		"when": {"banned": false},
+		"cooldown": 176,
+		"title": "{rival} proposes a Sendeve",
+		"text": "{rival} proposes a Sendeve for the season. For {price} marks you take a quarter share in what their cogs earn until the lay-up, gain or loss.",
+		"options": [
+			{"label": "Take the share", "result": "A quarter of their voyages is yours until the lay-up. The brokers commend your willingness to back another house's voyages.",
+				"stakes": {"rivals": 1, "coin": -1, "standing": 1}, "effects": [["coin_ctx", -1], ["share_in", 0.25], ["relation", "rival", 10], ["standing", 3]]},
+			{"label": "Decline", "result": "You keep your silver in your own holds.",
+				"stakes": {"coin": 1, "rivals": -1}, "effects": [["relation", "rival", -6]]},
+			{"label": "Sell them a quarter of your own season for {own_price} marks", "result": "They pay {own_price} marks, and a quarter of what your cogs earn is theirs until the lay-up.",
+				"stakes": {"rivals": 2, "coin": -2}, "effects": [["coin_ctx", 1, "own_price"], ["share_out", 0.25], ["relation", "rival", 14]]}
+		]
+	},
+	{
+		"id": "captain_cargo", "source": "house",
+		"trigger": {"on": "yearly", "week": 6, "p": 0.4},
+		"cast": ["captain"],
+		"cooldown": 176,
+		"title": "{person} asks his Führung",
+		"text": "{person}, master of one of your cogs, asks the old right of Führung. He would carry a little cargo of his own in your hold.",
+		"options": [
+			{"label": "Grant it", "result": "He will keep a small part of each voyage, and serve you the better.",
+				"stakes": {"house": 2, "coin": -1}, "effects": [["cut", 0.06], ["loyalty", "person", 18]]},
+			{"label": "Refuse", "result": "Your hold carries your goods and no one else's.",
+				"stakes": {"coin": 1, "house": -2}, "effects": [["loyalty", "person", -14]]},
+			{"label": "Give him {amount} marks instead", "result": "He takes the purse, and asks no more this year.",
+				"stakes": {"house": 1, "coin": -1}, "effects": [["coin", -0.01], ["loyalty", "person", 8]]}
+		],
+		"amount": 0.01
+	},
+	{
+		"id": "kontor_embassy", "source": "league",
+		"trigger": {"on": "yearly", "week": 11, "p": 0.35},
+		"cast": ["kontor"],
+		"when": {"min_year": 1},
+		"cooldown": 176,
+		"title": "An embassy to {city}",
+		"text": "The lord's officers in {city} threaten the Kontor's privileges. The league sends an embassy with gifts and asks each house for its part: {amount} marks.",
+		"options": [
+			{"label": "Pay your part", "result": "Your silver travels with the embassy.",
+				"stakes": {"standing": 1, "coin": -1}, "effects": [["coin", -0.04], ["standing", 5]]},
+			{"label": "Decline", "result": "The embassy sails without your silver, and your name is not on its letters.",
+				"stakes": {"coin": 1, "standing": -2}, "effects": [["standing", -6]]},
+			{"label": "Lead the embassy yourself", "result": "You are away most of the season. The privileges hold and your name stands high. At home, things went as they went.",
+				"stakes": {"standing": 3, "coin": -2, "house": -1}, "effects": [["coin", -0.08], ["standing", 12], ["relation", "all", 4], ["loyalty", "all", -4]]},
+			{"label": "Go as the Rat's envoy, at the Rat's charge", "result": "The Rat pays for the ship, the gifts and the seal. You are gone from the thaw to the first frost, and your people see another year without their master.",
+				"needs": {"office": ["ratsherr", "burgermeister"]}, "stakes": {"standing": 2, "house": -2}, "effects": [["standing", 9], ["loyalty", "all", -9]]},
+			{"label": "Write the terms yourself, as Bürgermeister", "result": "The lord confirms the Kontor's privileges. He also sends you home with a chest of his own silver, and a letter that frees your cogs from his toll for two years. The other houses learn of both before the embassy is home.",
+				"needs": {"office": ["burgermeister"]}, "stakes": {"coin": 2, "rivals": -2}, "effects": [["coin", 0.03], ["toll_free", 104], ["relation", "all", -9]]}
+		],
+		"amount": 0.04
+	},
+	{
+		"id": "royal_loan", "source": "crowns",
+		"trigger": {"on": "yearly", "week": 16, "p": 0.35},
+		"cast": ["kontor"],
+		"when": {"min_year": 1},
+		"cooldown": 176,
+		"title": "The lord of {city} is short of silver",
+		"text": "The lord of {city} asks your house for {amount} marks, against his word that your cogs will pay no toll in his harbour for two years. The league frowns on private privileges.",
+		"options": [
+			{"label": "Lend to him", "result": "He will not repay it, and for two years his harbour is free to you.",
+				"stakes": {"coin": 1, "standing": -1}, "effects": [["coin", -0.07], ["toll_free", 104], ["standing", -4]]},
+			{"label": "Refuse, and tell the Rat of the offer", "result": "The Rat thanks you. The lord's toll-men remember your flag.",
+				"stakes": {"standing": 1, "coin": -1}, "effects": [["standing", 4], ["toll_extra", 52]]},
+			{"label": "Bring the other houses into the loan", "result": "The houses lend together, and for a year the harbour is free to you.",
+				"stakes": {"rivals": 2, "coin": -1}, "effects": [["coin", -0.03], ["toll_free", 52], ["relation", "all", 6]]}
+		],
+		"amount": 0.07
+	},
+	{
+		"id": "pfundzoll", "source": "league",
+		"trigger": {"on": "yearly", "week": 21, "p": 0.35},
+		"when": {"min_year": 1},
+		"cooldown": 176,
+		"title": "The Pfundzoll",
+		"text": "The Hansetag levies the Pfundzoll, a poundage on every cargo, to arm the fleet. Your house is assessed {amount} marks.",
+		"options": [
+			{"label": "Pay in full", "result": "You pay what you are assessed.",
+				"stakes": {"standing": 1, "coin": -2}, "effects": [["coin", -0.05], ["standing", 5]]},
+			{"label": "Under-declare your cargoes", "result": "Your clerks find the season's trade to have been thin.",
+				"stakes": {"coin": 1, "standing": -2}, "effects": [["coin", -0.02], ["chance", {"p": 0.35}, [["coin", -0.06], ["standing", -12]], [], "The assessors go through your books. You pay the rest, and a fine.", "No one looks twice."]]},
+			{"label": "Speak against the levy in the Rat", "result": "You rise in the Rat and speak against the levy.",
+				"stakes": {"rivals": 2, "standing": -1}, "effects": [["chance", {"p": 0.25, "standing": 0.004, "relations": 0.003}, [["coin", -0.025], ["relation", "all", 8], ["standing", 3]], [["coin", -0.05], ["standing", -6]], "The Rat halves the levy. Every house in the room owes you something.", "You are voted down, and pay in full."]]},
+			{"label": "Farm the levy: collect it for the Rat, and keep a part", "result": "Your clerks sit at the quay and open every other house's bales. The Rat has its silver, and you have your part of it.",
+				"needs": {"office": ["ratsherr", "burgermeister"]}, "stakes": {"coin": 2, "rivals": -2}, "effects": [["coin", 0.03], ["relation", "all", -9]]},
+			{"label": "Set the levy high, as Bürgermeister, and pay double first", "result": "You lay your own silver on the table and ask who will do less. The fleet is armed, the town cheers you, and the other houses count what it has cost them.",
+				"needs": {"office": ["burgermeister"]}, "stakes": {"standing": 3, "coin": -2, "rivals": -1}, "effects": [["coin", -0.09], ["standing", 13], ["relation", "all", -5]]}
+		],
+		"amount": 0.05
+	},
+	{
+		"id": "poach", "source": "rivals",
+		"trigger": {"on": "yearly", "week": 28, "p": 0.4},
+		"cast": ["factor", "cold_rival"],
+		"when": {"min_year": 1},
+		"cooldown": 176,
+		"title": "{rival} courts your factor",
+		"text": "{rival} has offered {person}, your factor in {city}, half again his wage to change houses. He waits for your word before he gives them his.",
+		"options": [
+			{"label": "Match the offer", "result": "He stays, at half again his wage.",
+				"stakes": {"house": 1, "coin": -2}, "effects": [["wage", 1.5], ["loyalty", "person", 8]]},
+			{"label": "Let him go", "result": "He goes, and {rival} now reads the news of {city} as soon as you did.",
+				"stakes": {"coin": 1, "house": -2}, "effects": [["factor_leaves"]]},
+			{"label": "Complain of {rival} to the Rat", "result": "You lay the matter before the Rat.",
+				"stakes": {"house": 1, "standing": 1, "rivals": -3}, "effects": [["relation", "rival", -25], ["chance", {"p": 0.3, "standing": 0.005}, [["standing", 3]], [["factor_leaves"], ["standing", -3]], "The Rat forbids it. He stays.", "The Rat will not meddle. He goes."]]}
+		]
+	},
+	{
+		"id": "factor_share", "source": "house",
+		"trigger": {"on": "yearly", "week": 34, "p": 0.4},
+		"cast": ["factor"],
+		"when": {"min_year": 1},
+		"cooldown": 176,
+		"title": "{person} asks a share",
+		"text": "{person}, your factor in {city}, writes that he has served the house a year and more at a clerk's wage. He asks a share in what he buys.",
+		"options": [
+			{"label": "Grant it", "result": "His wage rises by three parts in five, for good.",
+				"stakes": {"house": 2, "coin": -2}, "effects": [["wage", 1.6], ["loyalty", "person", 20]]},
+			{"label": "Refuse", "result": "A clerk's wage is what a clerk is paid.",
+				"stakes": {"coin": 1, "house": -3}, "effects": [["loyalty", "person", -22]]},
+			{"label": "Send {amount} marks, and no promise", "result": "He thanks you for the gift.",
+				"stakes": {"house": 1, "coin": -1}, "effects": [["coin", -0.01], ["loyalty", "person", 6]]}
+		],
+		"amount": 0.01
+	},
+	{
+		"id": "skimming", "source": "house",
+		"trigger": {"on": "state"},
+		"cooldown": 176,
+		"cast": ["disloyal"],
+		"title": "The books do not balance",
+		"text": "The books from {city} are short. {person} brought them himself.",
+		"options": [
+			{"label": "Dismiss him before the household", "result": "His replacement takes the book and the household takes his side.",
+				"stakes": {"coin": 2, "house": -2}, "effects": [["factor_leaves", false], ["loyalty", "all", -6]]},
+			{"label": "Forgive him and raise his wage", "result": "He swears to pay you back in honest service.",
+				"stakes": {"house": 2, "coin": -1}, "effects": [["coin", -0.03], ["wage", 1.35], ["loyalty", "person", 22]]},
+			{"label": "Set a clerk to watch him", "result": "The ward hears that the books are being put in order.",
+				"stakes": {"standing": 1, "coin": -1}, "effects": [["coin", -0.02], ["standing", 4], ["loyalty", "person", 10]]}
+		]
+	},
+	{
+		"id": "old_master", "source": "house",
+		"trigger": {"on": "yearly", "week": 33, "p": 0.35, "from_year": 5},
+		"cooldown": 176,
+		"cast": ["old_captain", "empty_post"],
+		"title": "Your oldest master asks to come ashore",
+		"text": "{person} asks to leave the sea. A place could be found for him in {city}.",
+		"options": [
+			{"label": "Pension him", "result": "He retires on silver of your house, and a new master takes the cog.",
+				"stakes": {"house": 3, "coin": -2}, "effects": [["coin", -0.06], ["factor_leaves", false], ["loyalty", "all", 7]]},
+			{"label": "Keep him at sea", "result": "You keep an experienced hand at sea; the household remembers the refusal.",
+				"stakes": {"coin": 2, "house": -2}, "effects": [["coin", 0.03], ["loyalty", "person", -18]]},
+			{"label": "Make him factor in {city}", "result": "He keeps a book ashore and another master takes his berth.",
+				"stakes": {"house": 2, "coin": -1}, "effects": [["coin", -0.02], ["post", false, "reassign_captain"]]}
+		]
+	},
+	{
+		"id": "widows", "source": "house",
+		"trigger": {"on": "loss", "whose": "own"},
+		"cooldown": 176,
+		"when": {"min_year": 1},
+		"title": "Bread for the widows",
+		"text": "The wives of the men lost on the voyage to {city} come to your door. They ask what they are to live on until spring.",
+		"options": [
+			{"label": "Promise a pension", "result": "The first purse is paid; a second falls due next year.",
+				"stakes": {"house": 3, "coin": -3}, "effects": [["coin", -0.04], ["due", -0.04, 52], ["loyalty", "all", 11]]},
+			{"label": "Give them one purse", "result": "It will see the families through the winter.",
+				"stakes": {"house": 1, "coin": -1}, "effects": [["coin", -0.03], ["loyalty", "all", 6]]},
+			{"label": "Send them to the parish", "result": "The parish pays, and everyone knows why.",
+				"stakes": {"coin": 2, "house": -1, "standing": -1}, "effects": [["loyalty", "all", -6], ["standing", -5]]}
+		]
+	},
+	{
+		"id": "captain_feud", "source": "house",
+		"trigger": {"on": "yearly", "week": 14, "p": 0.35, "from_year": 1},
+		"cooldown": 176,
+		"when": {"min_cogs": 3},
+		"cast": ["feuding_captains"],
+		"title": "Two masters quarrel over a cog",
+		"text": "{person} claims the better cog by seniority. The other master says the best earnings should decide it.",
+		"options": [
+			{"label": "Favour the elder", "result": "The quay approves your respect for seniority. The younger man takes it hard.",
+				"stakes": {"standing": 1, "house": -1}, "effects": [["standing", 4], ["loyalty", "person", 10], ["loyalty", "other", -14]]},
+			{"label": "Favour the better earner", "result": "He promises to make the finer cargo pay. The elder resents it.",
+				"stakes": {"coin": 2, "house": -1}, "effects": [["coin", 0.03], ["loyalty", "person", -12], ["loyalty", "other", 8]]},
+			{"label": "Feast them both", "result": "They leave your table reconciled, at least for the season.",
+				"stakes": {"house": 2, "coin": -1}, "effects": [["coin", -0.04], ["loyalty", "person", 10], ["loyalty", "other", 10]]}
+		]
+	},
+	{
+		"id": "factor_closed", "source": "house",
+		"trigger": {"on": "event", "kind": "war_closure"},
+		"cooldown": 176,
+		"when": {"min_year": 1},
+		"cast": ["local_factor", "rival"],
+		"title": "Your man is shut inside {city}",
+		"text": "The gates of {city} are shut. Your factor asks whether he should stay to guard the house or leave while the soldiers still let him pass.",
+		"options": [
+			{"label": "Bring him home on wages", "result": "He leaves the post, but you pay for the journey and honour his wages.",
+				"stakes": {"house": 2, "coin": -2}, "effects": [["coin", -0.05], ["factor_leaves", false], ["loyalty", "all", 7]]},
+			{"label": "Leave him to guard the house", "result": "He keeps your goods under lock and key. There is no telling what the garrison will do.",
+				"stakes": {"coin": 2, "house": -1}, "effects": [["chance", {"p": 0.4}, [["coin", 0.04]], [["loyalty", "person", -15]], "He saves a parcel of goods from seizure.", "He is questioned all night and blames your house."]]},
+			{"label": "Lend him to {rival} for a year", "result": "He keeps the same post in their service for one year.",
+				"stakes": {"rivals": 2, "house": -2}, "effects": [["factor_leaves", "on_loan"], ["relation", "rival", 18]]}
+		]
+	},
+	{
+		"id": "nephew_grown", "source": "house",
+		"trigger": {"on": "answered", "id": "nephew", "options": [0], "after": 104},
+		"once": true,
+		"when": {"min_year": 2},
+		"cast": ["posted_nephew"],
+		"title": "Your nephew has kept his post",
+		"text": "The books from {city} are neat enough. Whether {person} has learned to bargain is another matter.",
+		"options": [
+			{"label": "Trust him to buy", "result": "The first bargain will tell you what he has learned.",
+				"stakes": {"coin": 2, "house": -1}, "effects": [["chance", {"p": 0.5}, [["post", true, "train"]], [["loyalty", "person", -14]], "His first venture is sound. He may buy on his own now.", "He mistakes a promise for a bargain."]]},
+			{"label": "Send a clerk to stand over him", "result": "The books will bear inspection. Your nephew is stung.",
+				"stakes": {"standing": 2, "house": -1, "coin": -1}, "effects": [["coin", -0.03], ["standing", 6], ["loyalty", "person", -8]]},
+			{"label": "Leave him as he is", "result": "He will report faithfully and let the masters make the bargains.",
+				"stakes": {"house": 2, "coin": -1}, "effects": [["coin", -0.02], ["loyalty", "person", 12]]}
+		]
+	},
+	{
+		"id": "apprentice_returns", "source": "house",
+		"trigger": {"on": "answered", "id": "nephew", "options": [2], "after": 104},
+		"once": true,
+		"when": {"min_year": 2},
+		"cast": ["empty_chain_post"],
+		"title": "The apprentice comes home",
+		"text": "{rival} sends the boy back with a good character. A post in {city} is still open.",
+		"options": [
+			{"label": "Post him to {city}", "result": "He opens the book for your own house. His old masters had hoped he would stay.",
+				"stakes": {"house": 3, "rivals": -1}, "effects": [["post", true, "apprentice"], ["relation", "rival", -10]]},
+			{"label": "Leave him with {rival}", "result": "Your kin are disappointed, but the other house takes it as a compliment.",
+				"stakes": {"rivals": 2, "house": -1}, "effects": [["relation", "rival", 16], ["loyalty", "all", -4]]},
+			{"label": "Pay for a berth aboard a cog", "result": "He will learn the sea before you give him a book of his own.",
+				"stakes": {"house": 3, "coin": -1}, "effects": [["coin", -0.03], ["loyalty", "all", 7]]}
+		]
+	},
+	{
+		"id": "denounce", "source": "rivals",
+		"trigger": {"on": "rival_news", "kind": "embargo_run"},
+		"cooldown": 176,
+		"when": {"min_year": 1},
+		"cast": ["bargain_price"],
+		"title": "A house runs the embargo",
+		"text": "The Rat has fined {rival} for running the embargo. You hold letters that show who paid for the voyage. The men who lent the silver hope you will keep their names out of the proceedings.",
+		"options": [
+			{"label": "Enter the letters in the Rat’s record", "result": "The Rat commends your testimony. {rival} knows who brought the letters.",
+				"stakes": {"standing": 2, "rivals": -2}, "effects": [["standing", 9], ["relation", "rival", -22]]},
+			{"label": "Let the fine stand and ask for a favour", "result": "The other house owes you one. The Rat misses the evidence the quay says you have.",
+				"stakes": {"rivals": 2, "standing": -1}, "effects": [["relation", "rival", 19], ["standing", -5]]},
+			{"label": "Sell the letters back to {rival}", "result": "Their clerk will pay if he can keep the sale private.",
+				"stakes": {"coin": 2, "rivals": -2, "standing": -1}, "effects": [["coin_ctx", 1], ["relation", "rival", -12], ["chance", {"p": 0.35}, [["standing", -9]], [], "The Rat learns of the bargain.", "The clerk keeps his word."]]}
+		]
+	},
+	{
+		"id": "rival_fallen", "source": "rivals",
+		"trigger": {"on": "rival_news", "kind": "ban"},
+		"cooldown": 176,
+		"when": {"min_year": 1},
+		"cast": ["rival_post", "bargain_price"],
+		"title": "A house asks your voice",
+		"text": "{rival} has been put out of the Hanse and asks you to speak before the Rat. A house barred from the ports may have to sell a trading post to stay afloat.",
+		"options": [
+			{"label": "Speak for them", "result": "They will remember who was willing to stand beside them.",
+				"stakes": {"rivals": 2, "standing": -2}, "effects": [["relation", "rival", 24], ["standing", -10]]},
+			{"label": "Stay silent", "result": "The Rat sees that you respect its sentence. {rival} sees it too.",
+				"stakes": {"standing": 2, "rivals": -1}, "effects": [["standing", 6], ["relation", "rival", -10]]},
+			{"label": "Buy their post in {city}", "result": "Your coin pays for the post. The other house has lost a foothold.",
+				"needs": {"post_at_letter": false}, "stakes": {"coin": 2, "rivals": -2}, "effects": [["coin_ctx", -1], ["post", false, "buy_rival_post"], ["relation", "rival", -25]]}
+		]
+	},
+	{
+		"id": "joint_cog", "source": "rivals",
+		"trigger": {"on": "yearly", "week": 10, "p": 0.35, "from_year": 1},
+		"cooldown": 176,
+		"cast": ["cog_partner"],
+		"title": "A cog built in common",
+		"text": "{rival} offers you one of its cogs for 1500 marks. For two years they would also take a quarter of what your voyages earn.",
+		"options": [
+			{"label": "Buy the cog and sign the share", "result": "They receive their silver; the cog is yours upon delivery. The next two years' voyages are shared.",
+				"stakes": {"coin": 2, "rivals": 1, "house": -2}, "effects": [["coin_abs", -1500], ["take_ship", 1500], ["share_out", 0.25, 104], ["relation", "rival", 12], ["loyalty", "all", -8]]},
+			{"label": "Decline the partnership", "result": "Your masters welcome the refusal, but the other house takes offence.",
+				"stakes": {"house": 2, "rivals": -1}, "effects": [["loyalty", "all", 5], ["relation", "rival", -10]]},
+			{"label": "Offer a loan at interest", "result": "They take your silver and promise to repay it with interest next year.",
+				"stakes": {"coin": 1, "rivals": -1}, "effects": [["loan", 0.05, 52, 0.2, 0.15], ["relation", "rival", -6]]}
+		]
+	},
+	{
+		"id": "match", "source": "rivals",
+		"trigger": {"on": "yearly", "week": 23, "p": 0.45, "from_year": 1},
+		"once": true,
+		"cast": ["warm_rival", "sendeve"],
+		"title": "A match between houses",
+		"text": "{rival} proposes a marriage. The household has begun talking about the size of the settlement.",
+		"options": [
+			{"label": "Accept the match", "result": "The houses are kin from this day. You count out the settlement now and owe another purse at the wedding.",
+				"stakes": {"rivals": 3, "coin": -3}, "effects": [["coin", -0.09], ["due", -0.07, 26], ["relation", "rival", 30]]},
+			{"label": "Decline the match", "result": "Your own kin are relieved. {rival} will remember the slight.",
+				"stakes": {"house": 2, "rivals": -2}, "effects": [["loyalty", "all", 5], ["relation", "rival", -22]]},
+			{"label": "Sell a Sendeve instead for {own_price} marks", "result": "They take a quarter of the season's voyages. There is no wedding.",
+				"stakes": {"coin": 2, "rivals": -1}, "effects": [["coin_ctx", 1, "own_price"], ["share_out", 0.25], ["relation", "rival", -8]]}
+		]
+	},
+	{
+		"id": "cartel", "source": "rivals",
+		"trigger": {"on": "yearly", "week": 17, "p": 0.3, "from_year": 3},
+		"cooldown": 176,
+		"cast": ["rival", "rival_port", "bargain_price"],
+		"title": "Silver to withdraw from {city}",
+		"text": "{rival} offers a purse if you yield trade in {city} for half a year. The Rat frowns on private bargains that divide one market from another.",
+		"options": [
+			{"label": "Make the bargain", "result": "They hand over the purse. You charge your masters double dues for landing in {city} until the bargain ends.",
+				"stakes": {"coin": 2, "standing": -2}, "effects": [["coin_ctx", 1.2], ["toll_extra", 26], ["chance", {"p": 0.4}, [["standing", -14]], [], "The Rat hears of the bargain.", "The bargain stays private."]]},
+			{"label": "Refuse and tell the Rat", "result": "The Rat commends you and {rival} calls you an informer.",
+				"stakes": {"standing": 2, "rivals": -2}, "effects": [["standing", 8], ["relation", "rival", -22]]},
+			{"label": "Refuse quietly", "result": "You send a gift with your refusal and the other house takes it well.",
+				"stakes": {"rivals": 2, "coin": -1}, "effects": [["coin", -0.04], ["relation", "rival", 13]]}
+		]
+	},
+	{
+		"id": "cog_remembered", "source": "rivals",
+		"trigger": {"on": "answered", "id": "rival_loan", "options": [2], "after": 104},
+		"once": true,
+		"when": {"min_year": 2},
+		"cast": ["bargain_price"],
+		"title": "A bargain remembered",
+		"text": "{rival} has not forgotten the price paid when their cog changed hands. Their clerk brings the old bill to your door.",
+		"options": [
+			{"label": "Make it good in silver", "result": "They take the additional silver as a kindness.",
+				"stakes": {"rivals": 2, "coin": -2}, "effects": [["coin_ctx", -1.4], ["relation", "rival", 22]]},
+			{"label": "Stand on the bargain", "result": "You make no further payment. The other house calls it sharp practice.",
+				"stakes": {"coin": 2, "rivals": -2}, "effects": [["relation", "rival", -20]]},
+			{"label": "Have the Rat confirm the sale", "result": "The Rat seals the sale. {rival} resents being called before it.",
+				"stakes": {"standing": 2, "rivals": -1}, "effects": [["standing", 6], ["relation", "rival", -12]]}
+		]
+	},
+	{
+		"id": "in_laws", "source": "rivals",
+		"trigger": {"on": "answered", "id": "match", "options": [0], "after": 104},
+		"once": true,
+		"when": {"min_year": 2},
+		"cast": ["bargain_price"],
+		"title": "The new kin ask a favour",
+		"text": "{rival} wants you to speak for them before the Rat. There is business of your own before the same bench.",
+		"options": [
+			{"label": "Give them your voice and pay their expenses", "result": "They are grateful. You pay their first expenses and promise another purse next year. The bench sees where your loyalty lies.",
+				"stakes": {"rivals": 3, "standing": -1, "coin": -2}, "effects": [["coin_ctx", -2], ["standing", -7], ["relation", "rival", 22], ["due", -0.06, 52]]},
+			{"label": "Refuse to speak for them", "result": "Your name in the Rat rises. The other house takes it as a slight against the family.",
+				"stakes": {"standing": 2, "rivals": -3}, "effects": [["standing", 6], ["relation", "rival", -30]]},
+			{"label": "Settle the matter with silver", "result": "You send a purse instead of your voice.",
+				"stakes": {"rivals": 2, "coin": -1}, "effects": [["coin_ctx", -0.8], ["relation", "rival", 12]]}
+		]
+	},
+	{
+		"id": "altar", "source": "league",
+		"trigger": {"on": "yearly", "week": 43, "p": 0.3, "from_year": 1},
+		"cooldown": 176,
+		"cast": ["warm_rival"],
+		"title": "A chapel for the Marienkirche",
+		"text": "The wardens ask the merchant houses for a chapel. {rival} would join your gift.",
+		"options": [
+			{"label": "Endow it alone", "result": "The priest reads your name alone, and the wardens send the first bill.",
+				"stakes": {"standing": 3, "coin": -3}, "effects": [["coin", -0.1], ["standing", 14]]},
+			{"label": "Endow it with {rival}", "result": "The two names are read together on Sunday.",
+				"stakes": {"standing": 1, "rivals": 2, "coin": -2}, "effects": [["coin", -0.07], ["standing", 5], ["relation", "rival", 19]]},
+			{"label": "Decline the request", "result": "Your silver stays in the chest. The wardens leave a blank where your name might have been.",
+				"stakes": {"coin": 2, "standing": -2}, "effects": [["standing", -6]]}
+		]
+	},
+	{
+		"id": "convoy", "source": "league",
+		"trigger": {"on": "event", "kind": "pirates"},
+		"cooldown": 176,
+		"when": {"min_year": 1},
+		"title": "The Rat orders convoys",
+		"text": "Pirates have been seen off {city}. The Rat asks the cogs to sail together.",
+		"options": [
+			{"label": "Sail in convoy", "result": "Your masters pay for the escort. Their cogs sail under guard while pirates haunt {city}.",
+				"stakes": {"standing": 1, "coin": -1}, "effects": [["coin", -0.03], ["safe"], ["standing", 5]]},
+			{"label": "Sail alone", "result": "You keep your silver and sail when you are ready. The Rat hears of it.",
+				"stakes": {"coin": 2, "standing": -2}, "effects": [["standing", -7]]},
+			{"label": "Ask the Rat to pay for the escort", "result": "The escort is paid for, and your masters are pleased. The other members of the Rat resent the charge.",
+				"needs": {"office": ["ratsherr", "burgermeister"]}, "stakes": {"house": 2, "standing": -1}, "effects": [["safe"], ["loyalty", "all", 5], ["standing", -5]]}
+		]
+	},
+	{
+		"id": "staple", "source": "league",
+		"trigger": {"on": "yearly", "week": 30, "p": 0.35, "from_year": 3},
+		"cooldown": 176,
+		"cast": ["rival"],
+		"title": "A staple for Lübeck",
+		"text": "The Rat would force all salt to pass through its own market. {rival} asks you to speak against it.",
+		"options": [
+			{"label": "Speak for the staple", "result": "Lübeck's salt merchants buy you out at a good price. The other house calls it a betrayal.",
+				"stakes": {"coin": 2, "rivals": -2}, "effects": [["coin", 0.04], ["relation", "rival", -21]]},
+			{"label": "Speak against it", "result": "{rival} thanks you, but the salt merchants in Lübeck withdraw their offer.",
+				"stakes": {"rivals": 2, "coin": -1}, "effects": [["relation", "rival", 20], ["coin", -0.03]]},
+			{"label": "Stay at the counting-house", "result": "Your clerks have your ear for a day. The bench marks your absence.",
+				"stakes": {"house": 2, "standing": -1}, "effects": [["loyalty", "all", 6], ["standing", -5]]}
+		]
+	},
+	{
+		"id": "friend_tip", "source": "rivals",
+		"trigger": {"on": "friend_event"},
+		"cooldown": 104,
+		"when": {"min_year": 1},
+		"cast": ["friend_at_port", "bargain_price"],
+		"title": "A friend writes early",
+		"text": "{rival} sends an account of {city} before the usual letters arrive. They expect a share in any venture that comes of it.",
+		"options": [
+			{"label": "Act on the letter alone", "result": "You have live prices for the next season. Your friend finds out you traded without them.",
+				"stakes": {"coin": 2, "rivals": -2}, "effects": [["intel", 26], ["relation", "rival", -25]]},
+			{"label": "Share the venture and pay their expenses", "result": "They keep writing, and your silver goes out with the return post.",
+				"stakes": {"rivals": 3, "coin": -3}, "effects": [["intel", 26], ["coin_ctx", -2], ["relation", "rival", 16]]},
+			{"label": "Lay the letter before the Rat", "result": "The Rat rewards you for sharing the news. Your friend wants the costs of gathering it paid.",
+				"stakes": {"standing": 2, "coin": -1}, "effects": [["coin_ctx", -0.5], ["standing", 6], ["relation", "rival", -8]]}
+		]
+	},
+	{
+		"id": "spy_clerk", "source": "rivals",
+		"trigger": {"on": "yearly", "week": 20, "p": 0.35, "from_year": 1},
+		"cooldown": 176,
+		"cast": ["rival_news_port"],
+		"title": "A clerk offers copies",
+		"text": "A clerk of {rival} has brought you a copy of a letter from {city}. For silver he will send the like for a year.",
+		"options": [
+			{"label": "Buy the copies", "result": "You pay for news that could repay itself many times. A clerk who sells one master's letters may tell another.",
+				"stakes": {"coin": 2, "rivals": -2}, "effects": [["coin", -0.03], ["intel", 52], ["chance", {"p": 0.4}, [["relation", "rival", -26]], [], "{rival} learns who bought the copies.", "The clerk keeps the bargain quiet."]]},
+			{"label": "Refuse and warn {rival}", "result": "The other house thanks you. You pay a trusted messenger to carry your warning.",
+				"stakes": {"rivals": 2, "coin": -1}, "effects": [["coin", -0.03], ["relation", "rival", 19]]},
+			{"label": "Refuse and report the offer to the Rat", "result": "The bench commends you. You spend silver bringing the witness before it.",
+				"stakes": {"standing": 2, "coin": -1}, "effects": [["coin", -0.02], ["standing", 5]]}
+		]
+	},
+	{
+		"id": "pilot_news", "source": "rivals",
+		"trigger": {"on": "yearly", "week": 36, "p": 0.35, "from_year": 1},
+		"cooldown": 176,
+		"cast": ["news_port", "rival"],
+		"title": "A pilot sells what he saw",
+		"text": "A pilot from {city} tells you what cargoes are in port. He prides himself on knowing before the merchants do, and will send you word for the rest of the season.",
+		"options": [
+			{"label": "Buy his news for your house", "result": "You pay for live prices. The Rat is displeased to hear that the pilot would only speak to you.",
+				"stakes": {"coin": 2, "standing": -1}, "effects": [["coin", -0.02], ["intel", 26], ["standing", -3]]},
+			{"label": "Buy the news with {rival}", "result": "You share the information and pay your part of the cost.",
+				"stakes": {"rivals": 2, "coin": -1}, "effects": [["coin", -0.03], ["intel", 26], ["relation", "rival", 15]]},
+			{"label": "Send him to the Rat", "result": "He testifies there at your expense.",
+				"stakes": {"standing": 2, "coin": -1}, "effects": [["coin", -0.03], ["standing", 6]]}
+		]
+	},
+	{
+		"id": "nephew", "source": "house",
+		"trigger": {"on": "yearly", "week": 44, "p": 0.45},
+		"cast": ["empty_post", "rival"],
+		"cooldown": 176,
+		"title": "Your sister's son",
+		"text": "Your sister's son has come of age and asks for a post. He is honest, and has never kept a book. You keep no factor in {city}. A seasoned clerk is to be had for the same post.",
+		"options": [
+			{"label": "Post the nephew to {city}", "result": "He will report faithfully, and buy nothing on his own judgement. The family is honoured.",
+				"stakes": {"house": 2, "coin": -1}, "effects": [["post", true], ["loyalty", "all", 4]]},
+			{"label": "Post the clerk to {city}", "result": "The clerk knows his trade. Your sister does not write for a while.",
+				"stakes": {"coin": 2, "house": -2}, "effects": [["post", false], ["loyalty", "all", -4]]},
+			{"label": "Apprentice the boy to {rival}", "result": "The boy learns his trade in another house, and the two houses are the closer for it.",
+				"stakes": {"rivals": 2, "house": -1}, "effects": [["relation", "rival", 15], ["loyalty", "all", -2]]}
+		]
+	}
+]

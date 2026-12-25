@@ -1,0 +1,45 @@
+{
+	"acts": [
+		{"from_year": 0, "title": "Act I. The inheritance",
+			"text": "Bruges and the cities are about to make up their quarrel, and the Kontor will go back to Flanders. In the north Valdemar of Denmark has put his kingdom together again, piece by piece, and is looking at what lies beside it. No one on the quay at Lübeck talks of war yet. They talk of the price of herring."},
+		{"from_year": 3, "title": "Act II. The uneasy peace",
+			"text": "The fleet is lost, the truce is signed, and Lübeck wants someone to pay for both. King Valdemar holds Visby and the castles over the herring grounds, and his bailiffs are learning what a merchant will bear. It is a time for mending cogs and making friends. There are empty chairs in the Rat."},
+		{"from_year": 7, "title": "Act III. The Confederation",
+			"text": "The king's men have gone on taking cogs in the Sound, and the cities have run out of letters to send him. From Prussia to the Zuiderzee their envoys are riding to Cologne. If they swear together there will be war, with every house assessed for it and the herring grounds shut. When it ends, men will remember who paid."}
+	],
+	"news": {
+		"bruges_reopens": "The quarrel with Flanders is settled, and the Kontor returns to Bruges",
+		"visby_sacked": "King Valdemar has taken Visby and sacked it",
+		"fleet_called": "The cities call up a fleet against Denmark",
+		"helsingborg": "The fleet of the cities is lost before Helsingborg",
+		"wittenborg_executed": "Johann Wittenborg is beheaded in the market at Lübeck",
+		"bailiffs": "The king's bailiffs double the dues at the Scania fair",
+		"vordingborg": "Peace is sealed with Denmark at Vordingborg",
+		"sound_seizures": "The king's men are seizing cogs in the Sound",
+		"cologne": "The cities swear a confederation against Denmark at Cologne",
+		"copenhagen": "The fleet of the cities has taken Copenhagen and sacked it",
+		"fortresses": "The last of the Scania castles falls to the cities",
+		"peace_talks": "The Danish council asks the cities for terms at Stralsund"
+	},
+	"timeline": [
+		{"year": 0, "week": 4, "kind": "bruges_reopens", "city": "bruges", "weeks": 8},
+		{"year": 1, "week": 21, "kind": "visby_sacked", "city": "visby", "weeks": 30},
+		{"year": 1, "week": 21, "kind": "war_closure", "city": "visby", "weeks": 30},
+		{"year": 1, "week": 24, "kind": "war_closure", "city": "scania", "weeks": 66},
+		{"year": 2, "week": 6, "kind": "fleet_called", "city": "lubeck", "weeks": 12},
+		{"year": 2, "week": 20, "kind": "helsingborg", "city": "scania", "weeks": 8},
+		{"year": 3, "week": 6, "kind": "wittenborg_executed", "city": "lubeck", "weeks": 8},
+		{"year": 4, "week": 24, "kind": "bailiffs", "city": "scania", "weeks": 12},
+		{"year": 5, "week": 28, "kind": "vordingborg", "city": "scania", "weeks": 8},
+		{"year": 6, "week": 14, "kind": "sound_seizures", "city": "scania", "weeks": 20},
+		{"year": 6, "week": 14, "kind": "pirates", "city": "scania", "weeks": 20, "risk": 0.2},
+		{"year": 7, "week": 10, "kind": "war_closure", "city": "novgorod", "weeks": 40},
+		{"year": 7, "week": 37, "kind": "cologne", "city": "lubeck", "weeks": 8},
+		{"year": 8, "week": 4, "kind": "war_closure", "city": "scania", "weeks": 84},
+		{"year": 8, "week": 4, "kind": "fleet_called", "city": "lubeck", "weeks": 12},
+		{"year": 8, "week": 12, "kind": "copenhagen", "city": "scania", "weeks": 8},
+		{"year": 8, "week": 16, "kind": "war_closure", "city": "bergen", "weeks": 60},
+		{"year": 9, "week": 22, "kind": "fortresses", "city": "scania", "weeks": 8},
+		{"year": 9, "week": 34, "kind": "peace_talks", "city": "stralsund", "weeks": 8}
+	]
+}

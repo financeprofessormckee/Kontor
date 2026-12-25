@@ -1,0 +1,114 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+
+=== Kontor campaign gate (seeds 1 to 12, 6 rules, to the Peace) ===
+
+At the end of each campaign. Laurels: C coin, H house, S standing, R rivals. Friends: from before the last lay-up.
+  rule      seed  end      week  laurels rank   worth  loyalty deserted office        friends enemies bans letters
+  coin         1  expelled  227  ....       6   25097     42.0        0 kaufmann            0       1    2      31
+  coin         2  expelled  252  ....       4   29776     49.7        0 kaufmann            0       1    2      32
+  coin         3  expelled  175  ....       7   16698     45.5        0 kaufmann            0       1    2      25
+  coin         4  expelled  239  ....       6   30583     35.8        0 kaufmann            0       0    2      29
+  coin         5  expelled  227  ....       6   22650     28.8        0 kaufmann            0       0    2      28
+  coin         6  expelled  253  ....       3   43750     44.1        0 kaufmann            0       1    2      30
+  coin         7  expelled  175  ....       4   28407     47.8        0 kaufmann            0       0    2      22
+  coin         8  expelled  391  ....       2   80468     38.8        0 kaufmann            0       0    2      44
+  coin         9  expelled  227  ....       7   25040     37.0        0 kaufmann            0       0    2      28
+  coin        10  expelled  294  ....       4   48503     31.0        0 kaufmann            0       1    2      41
+  coin        11  expelled  269  ....       7   20332     36.8        0 kaufmann            0       1    2      35
+  coin        12  expelled  226  ....       6   26815     36.5        0 kaufmann            0       0    2      31
+  house        1  peace     520  .H..       4   78068     93.9        0 kaufmann            0       0    0      64
+  house        2  peace     520  CH..       3   72599     95.9        0 kaufmann            0       0    0      67
+  house        3  peace     520  CH..       2   86468     94.7        0 kaufmann            0       0    0      60
+  house        4  peace     520  CH..       2   76294     94.9        0 kaufmann            0       0    0      54
+  house        5  peace     520  CH..       2   83208     93.6        0 kaufmann            0       0    0      60
+  house        6  peace     520  .H..       5   72699     93.1        0 kaufmann            0       0    0      62
+  house        7  peace     520  CH..       3   72199     92.9        0 kaufmann            0       0    0      60
+  house        8  peace     520  CH..       3   81995     94.7        0 kaufmann            0       0    0      62
+  house        9  peace     520  .H..       5   63917     94.7        0 kaufmann            0       0    0      64
+  house       10  peace     520  CH.R       3   82380     95.6        0 kaufmann            1       0    0      67
+  house       11  peace     520  .H..       4   70938     97.0        0 kaufmann            0       0    0      70
+  house       12  peace     520  CH..       2   80250     96.3        0 kaufmann            0       0    0      65
+  standing     1  peace     520  ..S.       7   26577     45.7        4 ratsherr            0       0    0      74
+  standing     2  peace     520  ..S.       7   24633     36.0        3 ratsherr            0       0    0      72
+  standing     3  peace     520  ..S.       7   30704     50.0        2 ratsherr            0       0    0      71
+  standing     4  peace     520  C...       2   92536     40.3        3 kaufmann            0       1    0      58
+  standing     5  peace     520  ..S.       7   30938     52.5        4 ratsherr            0       0    0      76
+  standing     6  peace     520  ..S.       7   29867     45.0        4 ratsherr            0       0    0      71
+  standing     7  peace     520  ..S.       7   35285     52.5        6 ratsherr            0       0    0      71
+  standing     8  peace     520  ....       4   77681     39.3        1 kaufmann            0       0    0      59
+  standing     9  peace     520  ..S.       7   32161     51.6        6 ratsherr            0       0    0      76
+  standing    10  peace     520  ..S.       7   21551     46.3        2 ratsherr            0       0    0      74
+  standing    11  peace     520  ..S.       7   30482     59.0        5 ratsherr            0       0    0      78
+  standing    12  peace     520  ..S.       7   24785     42.3        2 ratsherr            0       0    0      78
+  rivals       1  peace     520  ...R       4   80400     46.6        0 kaufmann            6       0    0      73
+  rivals       2  peace     520  ...R       6   60319     48.1        0 kaufmann            6       0    0      71
+  rivals       3  peace     520  C..R       3   74276     44.2        0 kaufmann            6       0    0      67
+  rivals       4  peace     520  ...R       5   60653     43.6        0 kaufmann            6       0    0      61
+  rivals       5  peace     520  .H.R       7   54536     58.6        0 kaufmann            6       0    0      65
+  rivals       6  peace     520  ...R       5   73718     50.3        0 kaufmann            6       0    0      64
+  rivals       7  peace     520  C..R       3   73978     46.6        0 kaufmann            6       0    0      67
+  rivals       8  peace     520  ...R       6   67939     38.4        0 kaufmann            6       0    0      67
+  rivals       9  peace     520  ...R       5   70260     31.3        0 kaufmann            6       0    0      69
+  rivals      10  peace     520  ...R       5   62975     50.3        0 kaufmann            6       0    0      66
+  rivals      11  peace     520  ...R       7   56476     39.6        2 kaufmann            5       0    0      75
+  rivals      12  peace     520  .H.R       5   49629     60.4        0 kaufmann            6       0    0      73
+  balanced     1  peace     520  C..R       3   89744     53.3        0 kaufmann            2       0    0      77
+  balanced     2  peace     520  CHSR       3   64978     58.8        0 ratsherr            1       0    0      78
+  balanced     3  peace     520  CH..       1  111605     58.9        0 kaufmann            0       0    0      70
+  balanced     4  peace     520  CH..       1   89706     56.5        0 kaufmann            0       0    0      55
+  balanced     5  peace     520  CH.R       3   80821     58.0        0 kaufmann            1       0    0      79
+  balanced     6  peace     520  C..R       3   96980     50.9        0 kaufmann            1       0    0      70
+  balanced     7  peace     520  CH..       1   85803     55.2        0 kaufmann            0       0    0      65
+  balanced     8  peace     520  CHSR       1   77558     61.3        0 ratsherr            1       0    0      72
+  balanced     9  peace     520  CH..       2   76408     62.7        0 kaufmann            0       0    0      70
+  balanced    10  peace     520  CH.R       3   81009     60.3        0 kaufmann            2       0    0      78
+  balanced    11  peace     520  CHSR       1   90458     64.1        0 ratsherr            2       0    0      87
+  balanced    12  peace     520  .HSR       4   59866     60.3        0 ratsherr            1       0    0      74
+  passive      1  peace     520  ....       7   59538     52.5        0 kaufmann            0       0    0      66
+  passive      2  peace     520  .H..       6   40570     72.2        0 kaufmann            0       0    0      69
+  passive      3  peace     520  .H..       5   56485     74.7        0 kaufmann            0       0    0      68
+  passive      4  peace     520  .H..       7   55243     58.0        0 kaufmann            0       0    0      58
+  passive      5  peace     520  ....       6   37733     51.2        0 kaufmann            0       0    0      70
+  passive      6  peace     520  .H..       6   61380     67.2        0 kaufmann            0       0    0      65
+  passive      7  peace     520  .H..       7   34134     83.6        0 kaufmann            0       0    0      64
+  passive      8  peace     520  ....       5   62426     49.2        0 kaufmann            0       0    0      67
+  passive      9  peace     520  .H..       7   34869     72.2        0 kaufmann            0       0    0      72
+  passive     10  peace     520  ....       7   46886     51.8        0 kaufmann            0       0    0      72
+  passive     11  peace     520  .H..       6   49586     70.5        0 kaufmann            0       0    0      74
+  passive     12  peace     520  ....       5   59336     51.7        0 kaufmann            0       0    0      71
+
+Laurels held at the Peace (seeds of 12), and mean:
+  coin      coin 0  house 0  standing 0  rivals 0   mean 0.0   lost 12
+  house     coin 8  house 12  standing 0  rivals 1   mean 1.8   lost 0
+  standing  coin 1  house 0  standing 10  rivals 0   mean 0.9   lost 0
+  rivals    coin 2  house 2  standing 0  rivals 12   mean 1.3   lost 0
+  balanced  coin 11  house 10  standing 4  rivals 8   mean 2.8   lost 0
+  passive   coin 0  house 7  standing 0  rivals 0   mean 0.6   lost 0
+
+PASS  1 balanced holds 3 laurels on at least half the seeds  6 of 12
+PASS  2 always-coin holds 3 on at most a quarter  0 of 12
+PASS  2 always-house holds 3 on at most a quarter  1 of 12
+PASS  2 always-standing holds 3 on at most a quarter  0 of 12
+PASS  2 always-rivals holds 3 on at most a quarter  0 of 12
+PASS  3 passive holds at most 2 on at least three quarters  12 of 12
+PASS  4 balanced never loses  0 of 12
+PASS  4 always-coin loses on at least a third  12 of 12
+PASS  5 balanced holds the coin laurel on 30% to 95% of seeds  11 of 12
+PASS  5 balanced holds the house laurel on 30% to 95% of seeds  10 of 12
+PASS  5 balanced holds the standing laurel on 30% to 95% of seeds  4 of 12
+PASS  5 balanced holds the rivals laurel on 30% to 95% of seeds  8 of 12
+PASS  6 determinism: same seed and rule, same world  
+PASS  6 goods conserved  
+PASS  6 stocks finite and not negative, every week  
+PASS  7 each chronicle letter comes once in a campaign  []
+PASS  7 each chronicle letter reaches some house  []
+PASS  Phase 7 passive Standing  0 of 12
+PASS  Phase 7 always-rivals Coin  2 of 12
+  Phase 7 balanced Coin: 11 of 12
+PASS  Phase 7 always-rivals worth below balanced  78.1% of balanced
+PASS  Phase 7 balanced letters a year in [6, 9]  7.29
+PASS  Phase 7 ordinary letters repeat at most three times on most balanced seeds  12 of 12
+PASS  Phase 7 every letter is written  never written: []; creditors staged with the house stripped of coin
+PASS  Phase 7 unchosen options at most 15%  23 of 170: ["petition|0", "petition|2", "creditors|0", "creditors|1", "creditors|2", "creditors|3", "visby|1", "cologne|1", "cologne|3", "fleet_1368|3", "fortresses|2", "peace_talks|2", "burgermeister|2", "rat_suit|2", "captain_cargo|2", "kontor_embassy|4", "pfundzoll|3", "pfundzoll|4", "poach|2", "cog_remembered|0", "cog_remembered|2", "in_laws|1", "in_laws|2"]
+
+=== Campaign gate: 24 passed, 0 failed ===

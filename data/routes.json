@@ -1,0 +1,21 @@
+[
+  ["lubeck", "hamburg", 4],
+  ["lubeck", "stralsund", 3],
+  ["lubeck", "scania", 4],
+  ["lubeck", "visby", 7],
+  ["hamburg", "bruges", 10],
+  ["hamburg", "bergen", 10],
+  ["bergen", "bruges", 10],
+  ["stralsund", "scania", 3],
+  ["stralsund", "danzig", 6],
+  ["scania", "bergen", 10],
+  ["scania", "danzig", 6],
+  ["danzig", "visby", 5],
+  ["danzig", "riga", 6],
+  ["visby", "stockholm", 4],
+  ["visby", "riga", 4],
+  ["visby", "reval", 6],
+  ["riga", "reval", 4],
+  ["stockholm", "reval", 5],
+  ["reval", "novgorod", 14]
+]
