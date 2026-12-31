@@ -483,8 +483,9 @@ static func sail_stop_reasons(world, m: Dictionary, heard: Array, log_seen: int,
 	if not required and not due:
 		return []
 	var reasons: Array = stop_reasons(world, m, heard, log_seen)
-	if reasons.is_empty():
-		reasons.append("Take stock of the season." if not required else "The books are closed.")
+	# A dispatch with no news lets the ships sail on.
+	if reasons.is_empty() and required:
+		reasons.append("The books are closed.")
 	return reasons
 
 

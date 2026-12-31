@@ -216,6 +216,8 @@ func run(t) -> Dictionary:
 	t.assert_true("routine news waits until the dispatch", VM.sail_stop_reasons(dispatch, player, [], 0, 0).is_empty())
 	dispatch.week = 6
 	t.assert_eq("dispatch includes the news that was held", ["A note from the quay."], VM.sail_stop_reasons(dispatch, player, [], 0, 0))
+	t.assert_true("a dispatch with no news does not stop the ships",
+		VM.sail_stop_reasons(dispatch, player, [], player["house"]["log"].size(), 0).is_empty())
 	t.assert_true("a recent pause replaces the dispatch", VM.sail_stop_reasons(dispatch, player, [], 0, 5).is_empty())
 	player["ships"][0]["auto"] = false
 	t.assert_true("a captain awaiting orders still stops immediately",
