@@ -772,8 +772,6 @@ const PROMPTS: Dictionary = {
 		"Your masters buy cargo and choose where to sell it using the news they have. Sail to the next matter that needs your attention, or advance one week to see what happens."],
 	"guide_spring": ["The spring bet",
 		"Your cogs begin the season in Lübeck. If the news suggests a bargain worth risking, select a docked cog and give it a cargo and destination. An order takes the cog off automatic trade until you return it to its captain."],
-	"guide_arrows": ["Reading the arrows",
-		"Each choice helps one ledger and costs another. More arrows mark a larger stake. A gamble can turn out differently. Read the letter and decide which loss your house can bear."],
 	"guide_council": ["The winter council",
 		"The cogs are laying up. Read the year's account, then spend your council actions while winter lasts. A feast may keep your people loyal, a gift may win a friend, and a factor brings fresher news from his port."],
 	"guide_laurels": ["The four laurels",
@@ -797,9 +795,11 @@ static func continue_message(issue: String) -> String:
 	return "The saved house could not be read. Its file is still in the slot."
 
 
-static func setup_text(invalid_seed: bool = false) -> String:
+static func setup_text(invalid_seed: bool = false, has_save: bool = false) -> String:
 	var t: String = "[font_size=22][b]New house[/b][/font_size]\n\n"
 	t += "Easy faces one balanced rival, Standard two, and Hard three."
+	if has_save:
+		t += "\n\n[color=#f2c14e][b]One save slot.[/b] This house's first autosave at lay-up will replace your existing save. Choose Back to keep playing your saved house.[/color]"
 	if invalid_seed:
 		t += "\n[color=#e0705a]Enter a whole number from −9223372036854775808 to 9223372036854775807.[/color]"
 	return t
@@ -948,10 +948,13 @@ static func ending_text(world, m: Dictionary) -> String:
 
 
 # A letter as BBCode; its options are the panel's buttons.
-static func letter_text(letter: Dictionary) -> String:
-	return "[font_size=22][b]%s[/b][/font_size]\n\n%s" % [letter["title"], letter["text"]]
+# The first letter also carries the key to the arrows under its choices.
+static func letter_text(letter: Dictionary, with_key: bool = false) -> String:
+	var text: String = "[font_size=22][b]%s[/b][/font_size]\n\n%s" % [letter["title"], letter["text"]]
+	return text + "\n\n[i]%s[/i]" % ARROW_KEY if with_key else text
 
 
+const ARROW_KEY: String = "The arrows under each choice show which ledgers it helps and which it costs. More arrows mark a larger stake. A gamble can turn out differently."
 const LEDGER_NAMES: Dictionary = {"coin": "Coin", "house": "House", "standing": "Standing", "rivals": "Rivals"}
 
 

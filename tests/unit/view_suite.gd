@@ -248,6 +248,9 @@ func run(t) -> Dictionary:
 	t.assert_eq("the second spring", "Mar 1361, week 1", VM.date_label(w2, 52))
 
 	# A letter's stakes on its buttons: arrows per ledger, in the ledgers' order.
+	var note: Dictionary = {"title": "A letter", "text": "The news."}
+	t.assert_true("the first letter carries the key to the arrows", VM.letter_text(note, true).contains(VM.ARROW_KEY))
+	t.assert_true("a later letter does not", not VM.letter_text(note).contains(VM.ARROW_KEY))
 	var letter: Dictionary = {"options": [
 		{"label": "Pay", "stakes": {"standing": -1, "coin": 2}, "effects": [["coin", -0.1]], "locked": ""},
 		{"label": "Wager", "stakes": {"house": 1, "coin": -3}, "effects": [["chance", {"p": 0.5}, [], [], "w", "l"]],

@@ -53,7 +53,7 @@ godot --headless --path . --script res://tests/ui/run_ui_smoke.gd
 godot --headless --path . --script res://tests/balance/run_balance_gate.gd
 ```
 
-The first reports 648 passed. `run_policy_gate.gd` and `run_campaign_gate.gd`, also in `tests/balance/`, take about ten minutes each and are needed only when rules or letters change.
+The first reports 651 passed. `run_policy_gate.gd` and `run_campaign_gate.gd`, also in `tests/balance/`, take about ten minutes each and are needed only when rules or letters change.
 
 ## Contributing
 

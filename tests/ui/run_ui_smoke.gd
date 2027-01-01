@@ -16,6 +16,8 @@ const WEEKS: int = 110
 const POKE_WEEKS: int = 20
 
 var answered: int = 0
+var keys_seen: int = 0
+var key_ok: bool = true
 
 
 # Answers every waiting letter through the screen, taking the options in turn.
@@ -23,14 +25,25 @@ func _answer(main: Control) -> void:
 	while not Dilemmas.waiting(main.world, main.house).is_empty():
 		var letter: Dictionary = Dilemmas.waiting(main.world, main.house, true)[0]
 		main.show_letter(letter)
-		_read_prompts(main)
 		var index: int = answered % letter["options"].size()
 		if letter["options"][index]["locked"] != "":
 			index = Dilemmas.choose(main.world, main.house, letter, "balanced")
-		main.answer_letter(letter, index)
+		_take(main, index)
 		_press(main, "Close")
 		answered += 1
 	_read_prompts(main)
+
+
+# Takes an option of the letter on the screen. The key to the arrows must be there until the first answer of
+# the first year, and never after it.
+func _take(main: Control, index: int) -> void:
+	var due: bool = main.world.week < main.world.WEEKS_PER_YEAR and not main.house["house"]["flags"].has("guide_arrows")
+	if main.notice_text.text.contains(VM.ARROW_KEY) != due:
+		push_error("The key to the arrows is %s." % ("missing" if due else "shown twice"))
+		key_ok = false
+	main.notice_buttons.get_child(index).get_child(0).pressed.emit()
+	key_ok = key_ok and (not due or main.house["house"]["flags"].has("guide_arrows"))
+	keys_seen += int(due)
 
 
 func _press(main: Control, label: String) -> bool:
@@ -168,7 +181,9 @@ func _initialize() -> void:
 	saves_ok = _fallbacks(slot) and saves_ok
 	print("ui smoke: seasonal autosaves and startup continuation -> %s" % ("PASS" if saves_ok else "FAIL"))
 	DirAccess.remove_absolute(slot)
-	quit(0 if ok and ends_ok and saves_ok and campaign_ok else 1)
+	key_ok = key_ok and keys_seen > 0
+	print("ui smoke: the key to the arrows, on %d first letters -> %s" % [keys_seen, "PASS" if key_ok else "FAIL"])
+	quit(0 if ok and ends_ok and saves_ok and campaign_ok and key_ok else 1)
 
 
 func _open_game(slot: String, args: PackedStringArray) -> Control:
@@ -198,9 +213,12 @@ func _resume_slot(main: Control, slot: String, lay_up: bool) -> bool:
 func _fallbacks(slot: String) -> bool:
 	var fresh: Control = _open_game(slot, ["--seed=91"])
 	var ok: bool = _press(fresh, "New house") and fresh.seed_field.text == "91"
+	var occupied: bool = FileAccess.file_exists(slot)
+	ok = ok and fresh.notice_text.text.contains("One save slot") == occupied
 	fresh.seed_field.text = "9223372036854775808"
 	_press(fresh, "Start house")
 	ok = ok and fresh.world == null and fresh.notice_text.text.contains("Enter a whole number")
+	ok = ok and fresh.notice_text.text.contains("One save slot") == occupied
 	fresh.seed_field.text = "-91"
 	ok = _press(fresh, "Start house") and fresh.seed_in_play == -91 and ok
 	for contents in ["", "{", JSON.stringify({"version": Save.SAVE_VERSION + 1})]:
@@ -237,6 +255,12 @@ func _legacy_slot(fresh: Control, slot: String) -> bool:
 	var data: Dictionary = Save.dump(w)
 	if Save.write_slot(slot, data, screen) != OK:
 		return false
+	var original: String = FileAccess.get_file_as_string(slot)
+	var setup: Control = _open_game(slot, [])
+	var warned: bool = _press(setup, "New house") and setup.notice_text.text.contains("One save slot")
+	if not warned or not _press(setup, "Back") or FileAccess.get_file_as_string(slot) != original:
+		return false
+	setup.queue_free()
 	var prior: Control = _open_game(slot, ["--continue"])
 	_read_prompts(prior)
 	var ok: bool = prior.world != null
@@ -304,8 +328,7 @@ func _campaign(slot: String) -> bool:
 		while not Campaign.status(main.world, main.house)["over"] and not Dilemmas.waiting(main.world, main.house).is_empty():
 			var letter: Dictionary = Dilemmas.waiting(main.world, main.house, true)[0]
 			main.show_letter(letter)
-			_read_prompts(main)
-			main.answer_letter(letter, Dilemmas.choose(main.world, main.house, letter, "balanced"))
+			_take(main, Dilemmas.choose(main.world, main.house, letter, "balanced"))
 			_press(main, "Close")
 			_read_prompts(main)
 		saw_second_act = saw_second_act or main.notice_text.text.contains("The uneasy peace")
@@ -316,7 +339,7 @@ func _campaign(slot: String) -> bool:
 			main = _open_game(slot, [])
 			ok = _press(main, "Continue") and ok
 			ok = ok and saved.state_signature() == main.world.state_signature()
-			for key in VM.PROMPTS:
+			for key in VM.PROMPTS.keys() + ["guide_arrows"]:
 				ok = ok and main.house["house"]["flags"].has(key)
 			_answer(main)
 			ok = ok and main.notice_text.text.contains("The account for")

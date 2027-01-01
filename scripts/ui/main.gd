@@ -201,7 +201,7 @@ func show_guide() -> void:
 
 
 func show_setup() -> void:
-	show_notice(VM.setup_text(), [["Start house", _start_house], ["Back", show_title]])
+	show_notice(VM.setup_text(false, _has_save()), [["Start house", _start_house], ["Back", show_title]])
 	var form: VBoxContainer = VBoxContainer.new()
 	notice_buttons.add_child(form)
 	notice_buttons.move_child(form, 0)
@@ -231,7 +231,7 @@ func _valid_seed(value: String) -> bool:
 func _start_house() -> void:
 	var value: String = seed_field.text.strip_edges()
 	if not _valid_seed(value):
-		notice_text.text = VM.setup_text(true)
+		notice_text.text = VM.setup_text(true, _has_save())
 		seed_field.grab_focus()
 		_fit_notice.call_deferred()
 		return
@@ -321,10 +321,14 @@ func show_opening() -> void:
 
 
 func _first_year_prompt(key: String, next: Callable) -> bool:
-	if world.week >= world.WEEKS_PER_YEAR or house["house"]["flags"].has(key):
+	if not _prompt_due(key):
 		return false
 	show_notice(VM.prompt_text(key), [["Read on", _acknowledge_prompt.bind(key, next)]])
 	return true
+
+
+func _prompt_due(key: String) -> bool:
+	return world.week < world.WEEKS_PER_YEAR and not house["house"]["flags"].has(key)
 
 
 func _acknowledge_prompt(key: String, next: Callable) -> void:
@@ -359,15 +363,18 @@ func _show_next() -> void:
 		show_account()
 
 
+# The first letter explains the arrows beside its choices, until one of them is taken.
 func show_letter(letter: Dictionary) -> void:
-	if _first_year_prompt("guide_arrows", show_letter.bind(letter)):
-		return
+	var with_key: bool = _prompt_due("guide_arrows")
 	var buttons: Array = []
 	var shown: Array = VM.letter_options(letter)
 	for i in shown.size():
 		var o: Dictionary = shown[i]
-		buttons.append([o["label"], answer_letter.bind(letter, i), o["line"], o["locked"] != ""])
-	show_notice(VM.letter_text(letter), buttons)
+		var answer: Callable = answer_letter.bind(letter, i)
+		if with_key:
+			answer = _acknowledge_prompt.bind("guide_arrows", answer)
+		buttons.append([o["label"], answer, o["line"], o["locked"] != ""])
+	show_notice(VM.letter_text(letter, with_key), buttons)
 
 
 # Answers a letter and shows what came of it.
